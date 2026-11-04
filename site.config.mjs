@@ -2,6 +2,9 @@
 export default {
   name: 'Proino',
   email: 'proino619@gmail.com',
-  // 新 GitHub 账号的用户名。填上以后：网址变成 https://<用户名>.github.io ，页脚出现 GitHub 链接。
-  githubUser: '',
+  // 新 GitHub 账号和放网站的仓库。
+  // 仓库名是「用户名.github.io」时网址是 https://用户名.github.io/ ；
+  // 其他名字时网址是 https://用户名.github.io/仓库名/ 。
+  githubUser: 'proino619-cyber',
+  repo: 'personal-page',
 };
