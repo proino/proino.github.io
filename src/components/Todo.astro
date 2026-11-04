@@ -1,0 +1,7 @@
+---
+// 把文字里的【……】/ [……] 待补标记染成墨绿，方便一眼看出还没写完的地方。
+interface Props { text: string }
+const { text } = Astro.props;
+const parts = text.split(/(【[^】]*】)/g);
+---
+{parts.map((p) => (p.startsWith('【') ? <em class="todo">{p}</em> : p))}

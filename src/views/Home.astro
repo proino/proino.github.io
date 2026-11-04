@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import PostList from '../components/PostList.astro';
+import { T, href, getWorks, getNotes, type Lang } from '../i18n';
+import stand from '../assets/img/natsume-stand.png';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const works = await getWorks(lang);
+const notes = (await getNotes(lang)).slice(0, 3);
+const C = {
+  zh: {
+    eyebrow: 'AI 工程师 · 量化背景',
+    role: '把大模型做成每天真在用的东西',
+    lede: '软件工程本科，做了三年量化交易，现在在读人工智能硕士。我自己设计、自己写代码，盯着延迟和打扰这些数字把东西打磨到能天天用。',
+    see: '看作品',
+    cv: '邮件索取简历',
+    desc: 'Proino：AI 工程师，量化背景。作品、想法和联系方式。',
+    alt: '夏目的立绘：长发、女仆装的 Q 版角色',
+  },
+  en: {
+    eyebrow: 'AI Engineer · Quant background',
+    role: 'I build LLM products people actually use every day',
+    lede: 'Software engineering degree, three years as a quant trader, now doing a Master of AI. I design and build end to end, and I tune the numbers that matter, like latency and how often a tool interrupts you, until it is good enough to use every day.',
+    see: 'See the work',
+    cv: 'Request my CV',
+    desc: 'Proino: AI engineer with a quant background. Work, notes and contact.',
+    alt: 'Natsume, a chibi character with long hair in a maid outfit',
+  },
+}[lang];
+---
+<Base lang={lang} description={C.desc}>
+  <section class="hero"><div class="wrap">
+    <div class="text">
+      <div class="eyebrow">{C.eyebrow}</div>
+      <h1>Proino <span class="role">{C.role}</span></h1>
+      <p class="lede">{C.lede}</p>
+      <div class="actions">
+        <a class="btn solid" href={href(lang, '/work')}>{C.see}</a>
+        <a class="btn line" href={href(lang, '/about') + '#cv'}>{C.cv}</a>
+      </div>
+    </div>
+    <div class="figure"><Image src={stand} alt={C.alt} width={180} densities={[1, 2]} loading="eager" /></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="block-label">{t.work}<span class="more"><a href={href(lang, '/work')}>{t.allWork}</a></span></div>
+    <WorkList lang={lang} works={works} />
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="block-label">{t.notes}<span class="more"><a href={href(lang, '/notes')}>{t.allNotes}</a></span></div>
+    <PostList lang={lang} items={notes} />
+  </div></section>
+</Base>

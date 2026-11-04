@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import siteConfig from '../../site.config.mjs';
+import { T, href, switchHref, other, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description: string;
+  nav?: 'work' | 'notes' | 'about' | '';
+  /** 另一种语言没有这页时（比如只写了中文的文章），切换语言跳到这里 */
+  altHref?: string;
+  ogType?: 'website' | 'article';
+}
+const { lang, title, description, nav = '', altHref, ogType = 'website' } = Astro.props;
+const t = T[lang];
+const fullTitle = title ? `${title} · ${siteConfig.name}` : siteConfig.name;
+const here = Astro.url.pathname;
+const toOther = altHref ?? switchHref(lang, here);
+const zhHref = lang === 'zh' ? here : toOther;
+const enHref = lang === 'en' ? here : toOther;
+const canonical = new URL(here, Astro.site);
+const ogImage = new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + '/og.png', Astro.site);
+const gh = siteConfig.githubUser;
+---
+<!doctype html>
+<html lang={t.htmlLang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={T[lang].htmlLang} href={canonical} />
+    {!altHref && <link rel="alternate" hreflang={T[other(lang)].htmlLang} href={new URL(toOther, Astro.site)} />}
+    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} · ${t.notes}`} href={href(lang, '/rss.xml').replace(/\/$/, '')} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
+    <meta name="theme-color" content="#f4ecdc" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // 默认浅色；用户切过就记住。先于页面绘制执行，避免闪一下。
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skipToContent}</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={href(lang, '/')}>{siteConfig.name}</a>
+        <nav class="links">
+          <a href={href(lang, '/work')} aria-current={nav === 'work' ? 'page' : undefined}>{t.work}</a>
+          <a href={href(lang, '/notes')} aria-current={nav === 'notes' ? 'page' : undefined}>{t.notes}</a>
+          <a href={href(lang, '/about')} aria-current={nav === 'about' ? 'page' : undefined}>{t.about}</a>
+        </nav>
+        <div class="switches">
+          <div class="seg" role="group" aria-label={t.langLabel}>
+            <a href={zhHref} lang="zh-CN" hreflang="zh-CN" aria-current={lang === 'zh' ? 'true' : undefined}>中</a>
+            <a href={enHref} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+          </div>
+          <div class="seg" role="group" aria-label={t.themeLabel}>
+            <button type="button" data-set-theme="light" aria-pressed="true">{t.light}</button>
+            <button type="button" data-set-theme="dark" aria-pressed="false">{t.dark}</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <span>{t.email} <a href={`mailto:${siteConfig.email}`}><code>{siteConfig.email}</code></a></span>
+        {gh && <span>GitHub <a href={`https://github.com/${gh}`}><code>{gh}</code></a></span>}
+        <a href={href(lang, '/rss.xml').replace(/\/$/, '')}>{t.rss}</a>
+        <span>{t.cv}</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        var btns = document.querySelectorAll('[data-set-theme]');
+        function paint() {
+          var cur = root.dataset.theme === 'dark' ? 'dark' : 'light';
+          btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setTheme === cur ? 'true' : 'false'); });
+          if (meta) meta.setAttribute('content', cur === 'dark' ? '#1c1c1e' : '#f4ecdc');
+        }
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            root.dataset.theme = b.dataset.setTheme;
+            try { localStorage.setItem('theme', b.dataset.setTheme); } catch (e) {}
+            paint();
+          });
+        });
+        paint();
+      })();
+    </script>
+  </body>
+</html>

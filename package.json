@@ -1,0 +1,21 @@
+{
+  "name": "proino-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/privacy-check.mjs",
+    "preview": "astro preview",
+    "check:privacy": "node scripts/privacy-check.mjs",
+    "check:ready": "astro build && node scripts/privacy-check.mjs --ready",
+    "og": "node scripts/og/render.cjs public/og.png"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.4.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

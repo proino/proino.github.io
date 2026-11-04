@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { T, href, getNotes, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const items = await getNotes(lang);
+const usedTags = [...new Set(items.flatMap((i) => i.entry.data.tags))];
+const hasVideo = items.some((i) => i.entry.data.kind === 'video');
+const C = {
+  zh: { h: '观点和思考', p: '文章和视频都在这里，按时间倒序。', rss: '可以用 RSS 订阅。', filter: '按标签筛' },
+  en: { h: 'Opinions and thinking', p: 'Essays and videos, newest first.', rss: 'Subscribe by RSS.', filter: 'Filter by tag' },
+}[lang];
+---
+<Base lang={lang} title={t.notes} description={C.p} nav="notes">
+  <section class="pagehead"><div class="wrap">
+    <div class="eyebrow">{t.notes}</div>
+    <h1>{C.h}</h1>
+    <p>{C.p} <a href={href(lang, '/rss.xml').replace(/\/$/, '')}>{C.rss}</a></p>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <div class="block-label">{t.all}</div>
+    <div>
+      {(usedTags.length > 1 || hasVideo) && (
+        <div class="filters" role="group" aria-label={C.filter}>
+          <button type="button" data-filter="" aria-pressed="true">{t.all}</button>
+          {usedTags.map((g) => <button type="button" data-filter={g} aria-pressed="false">{t.tagNames[g]}</button>)}
+          {hasVideo && <button type="button" data-filter="video" aria-pressed="false">{t.videosOnly}</button>}
+        </div>
+      )}
+      <PostList lang={lang} items={items} />
+    </div>
+  </div></section>
+  <script is:inline>
+    document.querySelectorAll('[data-filter]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        document.querySelectorAll('.posts .post').forEach(function (li) {
+          var ok = !f || (f === 'video' ? li.dataset.kind === 'video' : (' ' + li.dataset.tags + ' ').indexOf(' ' + f + ' ') >= 0);
+          li.hidden = !ok;
+        });
+      });
+    });
+  </script>
+</Base>

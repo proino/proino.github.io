@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Todo from './Todo.astro';
+import { T, href, splitId, type Lang } from '../i18n';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { lang: Lang; works: CollectionEntry<'works'>[] }
+const { lang, works } = Astro.props;
+const t = T[lang];
+---
+<ol class="works">
+  {works.map((w) => {
+    const link = href(lang, `/work/${splitId(w.id).slug}`);
+    const d = w.data;
+    return (
+      <li class="work">
+        {d.cover ? (
+          <a class={`thumb${d.coverPaper ? ' paper' : ''}`} href={link} tabindex="-1" aria-hidden="true">
+            <Image src={d.cover} alt="" widths={[200, 400]} sizes="(max-width: 720px) 100vw, 200px" />
+          </a>
+        ) : (
+          <a class="thumb empty" href={link} tabindex="-1" aria-hidden="true">{lang === 'zh' ? '配图待补' : 'Image to come'}</a>
+        )}
+        <div class="work-body">
+          <h3><a href={link}>{d.title}</a></h3>
+          <p class="one"><Todo text={d.summary} /></p>
+          {d.figs.length > 0 && (
+            <div class="figs">
+              {d.figs.map((f) => (
+                <div class="fig"><Todo text={f.value} /><small>{f.label}</small></div>
+              ))}
+            </div>
+          )}
+          {d.tags.length > 0 && <div class="tags">{d.tags.map((g) => <span class="tag">{g}</span>)}</div>}
+        </div>
+      </li>
+    );
+  })}
+</ol>

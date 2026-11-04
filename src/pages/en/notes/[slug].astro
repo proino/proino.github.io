@@ -1,0 +1,18 @@
+---
+import NoteDetail from '../../../views/NoteDetail.astro';
+import { getCollection } from 'astro:content';
+import { splitId } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
+  const all = await getCollection('notes', (e) => showDrafts || !e.data.draft);
+  const mine = all.filter((e) => splitId(e.id).lang === 'en');
+  const theirs = new Set(all.filter((e) => splitId(e.id).lang !== 'en').map((e) => splitId(e.id).slug));
+  return mine.map((entry) => {
+    const slug = splitId(entry.id).slug;
+    return { params: { slug }, props: { item: { entry, slug, foreign: false }, hasTranslation: theirs.has(slug) } };
+  });
+}
+const { item, hasTranslation } = Astro.props;
+---
+<NoteDetail lang="en" item={item} hasTranslation={hasTranslation} />

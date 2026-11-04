@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import { T, getWorks, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const works = await getWorks(lang);
+const C = {
+  zh: { h: '三个作品', p: '一个每天在用的桌面 AI 系统，一个已上线的语言学习产品，一段三年的量化实盘。' },
+  en: { h: 'Three projects', p: 'A desktop AI system I use every day, a live language-learning product, and three years of live quant trading.' },
+}[lang];
+---
+<Base lang={lang} title={t.work} description={C.p} nav="work">
+  <section class="pagehead"><div class="wrap">
+    <div class="eyebrow">{t.work}</div>
+    <h1>{C.h}</h1>
+    <p>{C.p}</p>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <div class="block-label">{t.all}</div>
+    <WorkList lang={lang} works={works} />
+  </div></section>
+</Base>
