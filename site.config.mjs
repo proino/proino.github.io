@@ -6,5 +6,5 @@ export default {
   // 仓库名是「用户名.github.io」时网址是 https://用户名.github.io/ ；
   // 其他名字时网址是 https://用户名.github.io/仓库名/ 。
   githubUser: 'proino619-cyber',
-  repo: 'personal-page',
+  repo: 'proino619-cyber.github.io',
 };
