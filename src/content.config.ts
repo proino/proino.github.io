@@ -34,6 +34,7 @@ const works = defineCollection({
       results: z.string().optional(), // 没有数字时的文字结果
       stack: z.string().optional(),
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+      draft: z.boolean().default(false), // 没写完的作品只在本机预览里出现
     }),
 });
 

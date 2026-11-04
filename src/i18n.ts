@@ -102,12 +102,12 @@ export function splitId(id: string): { lang: Lang; slug: string } {
   return { lang: lang as Lang, slug: rest.join('/') };
 }
 
+const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
+
 export async function getWorks(lang: Lang) {
-  const all = await getCollection('works', (e) => splitId(e.id).lang === lang);
+  const all = await getCollection('works', (e) => splitId(e.id).lang === lang && (showDrafts || !e.data.draft));
   return all.sort((a, b) => a.data.order - b.data.order);
 }
-
-const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
 
 export type NoteItem = {
   entry: CollectionEntry<'notes'>;

@@ -2,6 +2,7 @@
 title: "CTA strategies, from factor to live"
 summary: "Daily and weekly strategies on bond and gold futures, research to live monitoring"
 lede: "Daily and weekly strategies on government bond and gold futures. Three years from factor research and backtesting to risk, live monitoring and attribution. Returns, parameters and specific factors stay private."
+draft: true
 order: 3
 figs:
   - { value: "3 yrs", label: live trading }

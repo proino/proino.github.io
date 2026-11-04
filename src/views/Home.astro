@@ -15,7 +15,7 @@ const C = {
   zh: {
     eyebrow: 'AI 工程师 · 量化背景',
     role: '把大模型做成每天真在用的东西',
-    lede: '软件工程本科，做了三年量化交易，现在在读人工智能硕士。我自己设计、自己写代码，盯着延迟和打扰这些数字把东西打磨到能天天用。',
+    lede: '软件工程本科毕业，做了三年多量化交易，现在在读人工智能硕士。我习惯一个人从设计做到代码，再用数字把东西磨到每天都想用：打开要几毫秒，一天打扰你几次。',
     see: '看作品',
     cv: '邮件索取简历',
     desc: 'Proino：AI 工程师，量化背景。作品、想法和联系方式。',
@@ -24,7 +24,7 @@ const C = {
   en: {
     eyebrow: 'AI Engineer · Quant background',
     role: 'I build LLM products people actually use every day',
-    lede: 'Software engineering degree, three years as a quant trader, now doing a Master of AI. I design and build end to end, and I tune the numbers that matter, like latency and how often a tool interrupts you, until it is good enough to use every day.',
+    lede: 'Software engineering graduate, three-plus years as a quant trader, now doing a Master of AI. I take things from design to code on my own, then use numbers to refine them until I want to use them every day: how many milliseconds to open, how many times a day they interrupt you.',
     see: 'See the work',
     cv: 'Request my CV',
     desc: 'Proino: AI engineer with a quant background. Work, notes and contact.',
@@ -51,8 +51,8 @@ const C = {
     <WorkList lang={lang} works={works} />
   </div></section>
 
-  <section class="block"><div class="wrap">
+  {notes.length > 0 && <section class="block"><div class="wrap">
     <div class="block-label">{t.notes}<span class="more"><a href={href(lang, '/notes')}>{t.allNotes}</a></span></div>
     <PostList lang={lang} items={notes} />
-  </div></section>
+  </div></section>}
 </Base>
