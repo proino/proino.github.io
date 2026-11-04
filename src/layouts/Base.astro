@@ -94,7 +94,7 @@ const gh = siteConfig.githubUser;
         function paint() {
           var cur = root.dataset.theme === 'dark' ? 'dark' : 'light';
           btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setTheme === cur ? 'true' : 'false'); });
-          if (meta) meta.setAttribute('content', cur === 'dark' ? '#1c1c1e' : '#f4ecdc');
+          if (meta) meta.setAttribute('content', cur === 'dark' ? '#151917' : '#f4ecdc');
         }
         btns.forEach(function (b) {
           b.addEventListener('click', function () {

@@ -20,7 +20,7 @@ const t = T[lang];
             <p class="one">{d.summary}</p>
           </div>
           <div class="meta">
-            {d.kind === 'video' ? <span class="kind video">▶ {t.video}</span> : <span class="kind">{t.essay}</span>}
+            {d.kind === 'video' ? <span class="kind video">{t.video}</span> : <span class="kind">{t.essay}</span>}
             <span>{len}</span>
             {d.tags.map((g) => <span class="tag">{t.tagNames[g]}</span>)}
             {it.foreign && <span class="foreign">· {t.onlyIn}</span>}

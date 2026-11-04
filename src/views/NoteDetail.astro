@@ -26,7 +26,7 @@ const onlyThis = lang === 'zh' ? 'Chinese only' : '仅英文';
     <div class="meta">
       <time datetime={fmtDate(d.date)}>{fmtDate(d.date)}</time>
       <span>·</span>
-      {d.kind === 'video' && <><span class="kind video">▶ {t.video}</span><span>·</span></>}
+      {d.kind === 'video' && <><span class="kind video">{t.video}</span><span>·</span></>}
       <span>{len}</span>
       {d.tags.map((g) => <span class="tag">{t.tagNames[g]}</span>)}
       {!hasTranslation && <span lang={lang === 'zh' ? 'en' : 'zh-CN'}>· {onlyThis}</span>}
