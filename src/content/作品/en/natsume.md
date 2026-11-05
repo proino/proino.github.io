@@ -3,18 +3,19 @@ title: "Natsume: an AI system that lives on the desktop"
 summary: A character and a ⌘Space launcher on one core that listens, acts, and knows when to stay quiet
 lede: "A desktop character and a ⌘Space launcher running on one core. Hold a key and speak, or press ⌘Space and type, and she gets it done. While you focus, meet or game, she says nothing at all."
 order: 1
-cover: ../../../assets/img/natsume-stand.png
+fanwork: true
+cover: ../../../assets/img/character/natsume-stand.png
 coverPaper: true
 figs:
   - { value: "43 → 2–10 ms", label: launcher open time }
   - { value: "3 / h", label: "proactive lines, max" }
 tags: [LLM, Voice, Performance, Privacy]
 shots:
-  - { src: ../../../assets/img/natsume-faces.jpg, alt: Eight facial expressions of Natsume, caption: Eight expressions that follow what she says, wide: true, paper: true }
+  - { src: ../../../assets/img/character/natsume-faces.jpg, alt: Eight facial expressions of Natsume, caption: Eight expressions that follow what she says, wide: true, paper: true }
   - { src: ../../../assets/img/launcher.jpg, alt: "Launcher: a search field above recently opened apps, the first marked with a green square", caption: "⌘Space launcher: open, switch, calculate, convert" }
   - { src: ../../../assets/img/ask.jpg, alt: "Answer card: the question and original text on top, the rewritten text and shortcuts below", caption: Hold right ⌘ to ask; Enter puts the answer back }
   - { src: ../../../assets/img/bubble.jpg, alt: A speech bubble above Natsume, caption: "Her speech bubble, at most 3 unprompted lines an hour" }
-  - { src: ../../../assets/img/natsume-walk.jpg, alt: Natsume walking along the bottom of the desktop, caption: "Walks the desktop, stands on windows, gets flung off", paper: true }
+  - { src: ../../../assets/img/character/natsume-walk.jpg, alt: Natsume walking along the bottom of the desktop, caption: "Walks the desktop, stands on windows, gets flung off", paper: true }
   - { src: ../../../assets/img/settings.jpg, alt: "Settings panel: launcher hotkey, currency conversion, verbose logging and app aliases", caption: "One settings panel for the whole system: hotkey, currency conversion and app aliases all live here", wide: true }
 parts:
   - { name: Voice commands, desc: "Streaming ASR, on-device Whisper offline" }

@@ -4,6 +4,7 @@ summary: "Spoken-English practice for Chinese speakers: talk through your day wi
 lede: "Spoken-English practice for Chinese speakers: talk through your day with a character, say it in Chinese when stuck, see how to say it in English, then say it yourself."
 draft: true
 order: 2
+fanwork: true
 figs:
   - { value: "【users】", label: Live on web and iOS }
 tags: [Product, LLM, iOS]

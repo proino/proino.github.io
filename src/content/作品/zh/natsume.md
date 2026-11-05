@@ -3,18 +3,19 @@ title: 夏目：住在桌面上的 AI 系统
 summary: 一个角色加一个 ⌘空格 启动器，同一套内核：能听、能做事，也懂得闭嘴
 lede: 一个桌面角色和一个 ⌘空格 启动器，跑在同一套内核上。按住一个键说话，或者按 ⌘空格 打字，她就把事做了；你专注、开会、打游戏的时候，她一句话也不说。
 order: 1
-cover: ../../../assets/img/natsume-stand.png
+fanwork: true
+cover: ../../../assets/img/character/natsume-stand.png
 coverPaper: true
 figs:
   - { value: "43 → 2–10 ms", label: 启动器打开耗时 }
   - { value: "3 / h", label: 主动开口上限 }
 tags: [LLM, 语音, 性能, 隐私]
 shots:
-  - { src: ../../../assets/img/natsume-faces.jpg, alt: 夏目的八个表情, caption: 八个表情，跟着她说的话换, wide: true, paper: true }
+  - { src: ../../../assets/img/character/natsume-faces.jpg, alt: 夏目的八个表情, caption: 八个表情，跟着她说的话换, wide: true, paper: true }
   - { src: ../../../assets/img/launcher.jpg, alt: 启动器：搜索框下面是最近打开的应用，第一项用墨绿方块标出, caption: ⌘空格 启动器：打开、切换、算数、换汇率 }
   - { src: ../../../assets/img/ask.jpg, alt: 问大模型的答案卡：上面是问题和原文，下面是改写后的文字和快捷键, caption: 按住右 ⌘ 问大模型，回车把结果替换回去 }
   - { src: ../../../assets/img/bubble.jpg, alt: 夏目头顶的对话气泡, caption: 她头顶的气泡，每小时最多主动说 3 句 }
-  - { src: ../../../assets/img/natsume-walk.jpg, alt: 夏目在桌面底边走路, caption: 在桌面上走路，能站上窗口、被甩下来, paper: true }
+  - { src: ../../../assets/img/character/natsume-walk.jpg, alt: 夏目在桌面底边走路, caption: 在桌面上走路，能站上窗口、被甩下来, paper: true }
   - { src: ../../../assets/img/settings.jpg, alt: 设置面板：启动器的呼出键、汇率换算、详细日志，以及中文应用别名, caption: 一个设置面板管整套系统：呼出键、汇率换算、中文应用别名都在这里改, wide: true }
 parts:
   - { name: 语音口令, desc: 流式识别，断网退回本机 Whisper }

@@ -36,6 +36,8 @@ video:
 
 `src/content/作品/zh/*.md` 和 `en/*.md`，一个作品中英文各一份。上面的字段是标签列、截图、数字；下面的 Markdown 是「细节」那一栏。图片放 `src/assets/img/`。
 
+**角色图只放 `src/assets/img/character/`**。夏目是四季ナツメ（YUZUSOFT）的同人角色，用到她的作品在开头加 `fanwork: true`，页底会自动出版权说明。万一权利方要求下架，当天这样做：把 `character/` 里的图换成界面截图（文件名不变，或改 `natsume.md` 里的路径），首页立绘换掉，再用 `node scripts/og/render.cjs public/og.png` 重做分享图（`scripts/og/og.html` 里换掉立绘），推上去就行。
+
 写成 `【……】` 的地方是还没补的，页面上显示成墨绿色。
 
 ## 本机看

@@ -4,6 +4,7 @@ summary: 给华人练英语口语：和角色聊你的一天，说不出来先�
 lede: 给华人练英语口语：和角色聊你的一天，说不出来先说中文，看英语怎么说，再自己说一遍。
 draft: true
 order: 2
+fanwork: true
 figs:
   - { value: "【用户数】", label: 已上线，网页 + iOS }
 tags: [产品, LLM, iOS]

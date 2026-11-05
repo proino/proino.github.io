@@ -79,4 +79,10 @@ const hasProcess = d.role || d.decisions.length || d.stats.length || d.results |
       <div class="article"><Content /></div>
     </div></section>
   )}
+
+  {d.fanwork && (
+    <section class="block credit"><div class="wrap">
+      <p>{t.fanwork}</p>
+    </div></section>
+  )}
 </Base>

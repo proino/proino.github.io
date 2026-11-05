@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import WorkList from '../components/WorkList.astro';
 import PostList from '../components/PostList.astro';
 import { T, href, getWorks, getNotes, type Lang } from '../i18n';
-import stand from '../assets/img/natsume-stand.png';
+import stand from '../assets/img/character/natsume-stand.png';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -43,7 +43,7 @@ const C = {
         <a class="btn line" href={href(lang, '/about') + '#cv'}>{C.cv}</a>
       </div>
     </div>
-    <div class="figure"><Image src={stand} alt={C.alt} width={180} densities={[1, 2]} loading="eager" /></div>
+    <figure class="figure"><div class="art"><Image src={stand} alt={C.alt} width={180} densities={[1, 2]} loading="eager" /></div><figcaption>{t.fanworkFig}</figcaption></figure>
   </div></section>
 
   <section class="block"><div class="wrap">
