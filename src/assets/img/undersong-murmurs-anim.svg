@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Murmurs council turns and shared cross-platform component manifest</title>
+  <desc id="desc">Left panel shows four Murmurs council turns flowing into structured minutes. Right panel shows forty-seven components mapped from design/components.json across Web Vue 3 and iOS SwiftUI alongside palette, style, icon, and CI parity checks.</desc>
+  <style>
+    svg { font-family: Archivo, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    text { fill: #1F2E28; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .muted { fill: #2F5245; }
+    .on-green { fill: #F4ECDC; }
+    .row-rule { stroke: #C9C4B8; stroke-width: 1; }
+    .wire { fill: none; stroke: #2F5245; stroke-width: 2; }
+    .turn { fill: #EDEAE1; animation: turn 10s ease-in-out infinite; }
+    .turn.second { animation-delay: 2.2s; }
+    .turn.third { animation-delay: 4.4s; }
+    .turn.fourth { animation-delay: 6.6s; }
+    .sync-dot { animation: sync-pulse 3.2s ease-in-out infinite; }
+    .parity-badge { animation: badge-pulse 4s ease-in-out infinite; }
+    @keyframes turn {
+      0%, 22%, 100% { fill: #EDEAE1; }
+      4%, 17% { fill: #D0DDD3; }
+    }
+    @keyframes sync-pulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+    @keyframes badge-pulse {
+      0%, 100% { fill: #2F5245; }
+      50% { fill: #1B4D3E; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .turn, .sync-dot, .parity-badge { animation: none; }
+    }
+  </style>
+
+  <rect width="960" height="400" fill="#F4ECDC"/>
+
+  <!-- Left Panel: Council Turns & Minutes -->
+  <text class="mono muted" x="24" y="38" font-size="12">UNDERSONG / MURMURS · COUNCIL TURNS</text>
+  <text x="24" y="64" font-size="22" font-weight="700">Council turns &amp; minutes</text>
+  <path d="M24 76H462" stroke="#1F2E28" stroke-width="2"/>
+
+  <rect class="turn" x="24" y="88" width="438" height="49"/>
+  <rect class="turn second" x="24" y="137" width="438" height="49"/>
+  <rect class="turn third" x="24" y="186" width="438" height="49"/>
+  <rect class="turn fourth" x="24" y="235" width="438" height="49"/>
+  <rect x="24" y="88" width="438" height="196" fill="none" stroke="#C9C4B8" stroke-width="1"/>
+  <path class="row-rule" d="M24 137H462M24 186H462M24 235H462M138 88V284"/>
+
+  <g class="mono" font-size="13">
+    <text class="muted" x="36" y="117">Learner</text>
+    <text x="152" y="117">I missed the last train.</text>
+    <text class="muted" x="36" y="166">Character A</text>
+    <text x="152" y="166">What did you do next?</text>
+    <text class="muted" x="36" y="215">Learner</text>
+    <text x="152" y="215"><tspan class="muted" font-weight="700">@B</tspan> How would you say it?</text>
+    <text class="muted" x="36" y="264">Character B</text>
+    <text x="152" y="264">I didn’t catch the last train.</text>
+  </g>
+
+  <path class="wire" d="M243 284V303m-5-5 5 5 5-5"/>
+  <rect x="24" y="304" width="438" height="72" fill="#2F5245"/>
+  <text class="on-green" x="40" y="333" font-size="18" font-weight="700">Structured minutes</text>
+  <text class="mono on-green" x="40" y="357" font-size="13">Topic · Follow-up · Expressions</text>
+  <text class="mono on-green" x="446" y="333" text-anchor="end" font-size="11" opacity="0.85">TURN ARCHIVE</text>
+
+  <!-- Center Divider -->
+  <path d="M480 24V376" stroke="#C9C4B8" stroke-width="1"/>
+
+  <!-- Right Panel: 47 Components / Shared Manifest -->
+  <text class="mono muted" x="498" y="38" font-size="12">47 COMPONENTS / SHARED MANIFEST</text>
+  <text x="498" y="64" font-size="22" font-weight="700">Web Vue 3 ↔ iOS SwiftUI</text>
+  <path d="M498 76H936" stroke="#1F2E28" stroke-width="2"/>
+
+  <rect x="498" y="88" width="438" height="48" fill="#F6F4EF" stroke="#2F5245" stroke-width="2"/>
+  <text class="mono" x="514" y="109" font-size="13.5" font-weight="700">design/components.json</text>
+  <text class="mono muted" x="514" y="126" font-size="11">Single-source 47-component manifest</text>
+  <rect class="parity-badge" x="818" y="99" width="104" height="26" fill="#2F5245"/>
+  <text class="mono on-green" x="870" y="116" text-anchor="middle" font-size="11" font-weight="700">CI PARITY</text>
+
+  <path class="wire" d="M603 136V158M831 136V158"/>
+  <rect x="498" y="158" width="206" height="58" fill="#EDEAE1" stroke="#C9C4B8" stroke-width="1"/>
+  <text x="514" y="182" font-size="15.5" font-weight="700">Web · Vue 3</text>
+  <text class="mono muted" x="514" y="203" font-size="12">47 named SFCs</text>
+
+  <rect x="730" y="158" width="206" height="58" fill="#EDEAE1" stroke="#C9C4B8" stroke-width="1"/>
+  <text x="746" y="182" font-size="15.5" font-weight="700">iOS · SwiftUI</text>
+  <text class="mono muted" x="746" y="203" font-size="12">47 mirrored views</text>
+
+  <path class="wire" d="M704 187H730"/>
+  <circle class="sync-dot" cx="717" cy="187" r="3.5" fill="#2F5245" style="transform-box: fill-box; transform-origin: center;"/>
+
+  <!-- Token & Parity Matrix -->
+  <rect x="498" y="232" width="438" height="144" fill="#F6F4EF" stroke="#C9C4B8" stroke-width="1"/>
+  <path class="row-rule" d="M498 280H936M498 328H936M688 232V376"/>
+
+  <g class="mono" font-size="12">
+    <text x="514" y="261" font-weight="700">design/palette.json</text>
+    <text class="muted" x="704" y="261">Hex tokens &amp; dark parity</text>
+
+    <text x="514" y="309" font-weight="700">design/style.json</text>
+    <text class="muted" x="704" y="309">0 px radius · 2 px rules</text>
+
+    <text x="514" y="357" font-weight="700">38 line icons</text>
+    <text class="muted" x="704" y="357">IBM Plex Mono · CI check</text>
+  </g>
+</svg>

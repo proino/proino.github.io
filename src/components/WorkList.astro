@@ -1,39 +1,47 @@
 ---
-import { Image } from 'astro:assets';
 import Todo from './Todo.astro';
-import { T, href, splitId, type Lang } from '../i18n';
+import { href, splitId, tagName, type Lang } from '../i18n';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props { lang: Lang; works: CollectionEntry<'works'>[] }
 const { lang, works } = Astro.props;
-const t = T[lang];
+const labels = lang === 'zh'
+  ? { no: '编号', system: '系统', evidence: '实证', open: '详情', read: '查看详情' }
+  : { no: 'No.', system: 'System', evidence: 'Evidence', open: 'Open', read: 'Read Case' };
 ---
-<ol class="works">
-  {works.map((w) => {
-    const link = href(lang, `/work/${splitId(w.id).slug}`);
-    const d = w.data;
-    return (
-      <li class="work">
-        {d.cover ? (
-          <a class={`thumb${d.coverPaper ? ' paper' : ''}`} href={link} tabindex="-1" aria-hidden="true">
-            <Image src={d.cover} alt="" widths={[200, 400]} sizes="(max-width: 720px) 100vw, 200px" />
+<div class="work-directory">
+  <div class="work-head work-grid" aria-hidden="true">
+    <span class="work-number">{labels.no}</span>
+    <span class="work-system">{labels.system}</span>
+    <span class="work-evidence">{labels.evidence}</span>
+    <span class="work-open">{labels.open}</span>
+  </div>
+  <ol class="works" role="list">
+    {works.map((w, i) => {
+      const link = href(lang, `/work/${splitId(w.id).slug}`);
+      const d = w.data;
+      return (
+        <li class="work work-grid">
+          <span class="work-number index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="work-system">
+            <h3><a href={link}>{d.title}</a></h3>
+            <p class="one"><Todo text={d.summary} /></p>
+            {d.tags.length > 0 && <div class="tags">{d.tags.map((g) => <span class="tag">{tagName(lang, g)}</span>)}</div>}
+          </div>
+          <div class="work-evidence">
+            {d.figs.length > 0 && (
+              <dl class="evidence-metrics">
+                {d.figs.slice(0, 2).map((f) => (
+                  <div><dt>{f.label}</dt><dd><Todo text={f.value} /></dd></div>
+                ))}
+              </dl>
+            )}
+          </div>
+          <a class="work-open" href={link} aria-label={`${labels.read} · ${d.title}`}>
+            {labels.read} <span aria-hidden="true">→</span>
           </a>
-        ) : (
-          <a class="thumb empty" href={link} tabindex="-1" aria-hidden="true">{lang === 'zh' ? '配图待补' : 'Image to come'}</a>
-        )}
-        <div class="work-body">
-          <h3><a href={link}>{d.title}</a></h3>
-          <p class="one"><Todo text={d.summary} /></p>
-          {d.figs.length > 0 && (
-            <div class="figs">
-              {d.figs.map((f) => (
-                <div class="fig"><Todo text={f.value} /><small>{f.label}</small></div>
-              ))}
-            </div>
-          )}
-          {d.tags.length > 0 && <div class="tags">{d.tags.map((g) => <span class="tag">{g}</span>)}</div>}
-        </div>
-      </li>
-    );
-  })}
-</ol>
+        </li>
+      );
+    })}
+  </ol>
+</div>

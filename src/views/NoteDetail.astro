@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import siteConfig from '../../site.config.mjs';
-import { T, href, other, fmtDate, readingMinutes, type Lang, type NoteItem } from '../i18n';
+import { T, href, other, fmtDate, readingMinutes, tagName, type Lang, type NoteItem } from '../i18n';
 
 interface Props { lang: Lang; item: NoteItem; hasTranslation: boolean }
 const { lang, item, hasTranslation } = Astro.props;
@@ -28,17 +28,17 @@ const onlyThis = lang === 'zh' ? 'Chinese only' : '仅英文';
       <span>·</span>
       {d.kind === 'video' && <><span class="kind video">{t.video}</span><span>·</span></>}
       <span>{len}</span>
-      {d.tags.map((g) => <span class="tag">{t.tagNames[g]}</span>)}
+      {d.tags.map((g) => <span class="tag">{tagName(lang, g)}</span>)}
       {!hasTranslation && <span lang={lang === 'zh' ? 'en' : 'zh-CN'}>· {onlyThis}</span>}
       {d.draft && <span class="todo">· {t.draft}</span>}
     </div>
   </div></section>
   <section class="block"><div class="wrap">
-    <div class="block-label">{d.kind === 'video' ? t.video : t.essay}</div>
-    <div>
+    <h2 class="block-label">{d.kind === 'video' ? t.video : t.essay}</h2>
+    <div class="block-body">
       {d.kind === 'video' && (
-        <figure class="video">
-          <div class="frame">
+        <figure class="note-video">
+          <div class="shot-frame">
             {d.video?.embed ? (
               <iframe src={d.video.embed} title={d.title} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="no-referrer" />
             ) : d.video?.src ? (

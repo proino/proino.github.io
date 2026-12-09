@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" role="img" aria-labelledby="title desc">
+  <title id="title">Case B · Device acceptance and merge gate</title>
+  <desc id="desc">A narrow-screen regression passes CI but fails Mac black-box testing. The card returns to development, then passes a device retest and a cross-vendor judge before the reviewed SHA can merge.</desc>
+  <style>
+    svg { font-family: Archivo, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; color: #161817; }
+    text { fill: currentColor; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 15px; font-weight: 400; }
+    .muted { fill: #555A56; }
+    .node { fill: #EDEAE1; stroke: #C9C4B8; }
+    .focus { fill: #1B4D3E; }
+    .on-green { fill: #F6F4EF; }
+    .edge { fill: none; stroke: #1B4D3E; stroke-width: 2; }
+    .reject { fill: #F6F4EF; stroke: #9A423B; stroke-width: 2; }
+    .red { fill: #9A423B; }
+    .return { fill: none; stroke: #9A423B; stroke-width: 2; stroke-dasharray: 8 6; animation: return-flow 16s linear infinite; }
+    .cursor { fill: #1B4D3E; stroke: #F6F4EF; stroke-width: 2; animation: visit 16s linear infinite; }
+    .lock { animation: lock 16s ease-in-out infinite; }
+    @keyframes visit {
+      0% { transform: translate(34px, 122px); }
+      11%, 15% { transform: translate(238px, 122px); }
+      24%, 28% { transform: translate(442px, 122px); }
+      36%, 40% { transform: translate(646px, 122px); }
+      48%, 52% { transform: translate(646px, 270px); }
+      59%, 64% { transform: translate(442px, 270px); }
+      70% { transform: translate(442px, 122px); }
+      76% { transform: translate(646px, 122px); }
+      79% { transform: translate(828px, 122px); }
+      83% { transform: translate(828px, 410px); }
+      89% { transform: translate(318px, 410px); }
+      92% { transform: translate(318px, 338px); }
+      97%, 100% { transform: translate(114px, 338px); }
+    }
+    @keyframes return-flow {
+      0%, 38%, 73%, 100% { opacity: .55; stroke-dashoffset: 0; }
+      42%, 65% { opacity: 1; }
+      67% { stroke-dashoffset: -56; }
+    }
+    @keyframes lock { 0%, 91% { opacity: .55; } 95%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { display: none; }
+      .return, .lock { animation: none; opacity: 1; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#1B4D3E"/>
+    </marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" markerWidth="5" markerHeight="5" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#9A423B"/>
+    </marker>
+  </defs>
+  <rect width="840" height="450" fill="#F6F4EF"/>
+  <text class="mono muted" x="24" y="37">CASE B / DESKTOP UI</text>
+  <text x="24" y="75" font-size="30" font-weight="700">Device acceptance and merge gate</text>
+  <path d="M24 94H816" stroke="#161817" stroke-width="2"/>
+
+  <g class="edge" marker-end="url(#arrow)">
+    <path d="M204 155H226"/>
+    <path d="M408 155H430"/>
+    <path d="M612 155H634"/>
+    <path d="M816 155H828V410H318V352"/>
+    <path d="M228 305H206"/>
+  </g>
+  <g class="return" marker-end="url(#red-arrow)">
+    <path d="M726 199V255"/>
+    <path d="M636 305H614"/>
+    <path d="M522 255V201"/>
+  </g>
+  <text class="mono red" x="546" y="229">RETEST</text>
+  <text class="mono muted" x="495" y="391">BLACK-BOX PASS</text>
+
+  <g font-size="19" font-weight="700">
+    <rect class="node" x="24" y="112" width="180" height="87"/>
+    <text x="40" y="148">Triage</text>
+    <text class="mono muted" x="40" y="176">Route card</text>
+    <rect class="node" x="228" y="112" width="180" height="87"/>
+    <text x="244" y="148">In progress</text>
+    <text class="mono muted" x="244" y="176">26 s dispatch</text>
+    <rect class="node" x="432" y="112" width="180" height="87"/>
+    <text x="448" y="148">White-box CI</text>
+    <text class="mono" x="448" y="176" style="fill: #1B4D3E">Green</text>
+    <rect class="node" x="636" y="112" width="180" height="87"/>
+    <text x="652" y="148">Device testing</text>
+    <text class="mono muted" x="652" y="176">Mac screen lease</text>
+
+    <rect class="reject" x="636" y="257" width="180" height="93"/>
+    <text class="red" x="652" y="290">Black-box reject</text>
+    <text class="mono red" x="652" y="318" style="font-size: 14px">Narrow-screen clip</text>
+    <rect class="node" x="432" y="257" width="180" height="93"/>
+    <text x="448" y="290">Development fix</text>
+    <text class="mono muted" x="448" y="318">4 min</text>
+    <rect class="node" x="228" y="257" width="180" height="93"/>
+    <text x="244" y="290">LLM judge</text>
+    <text class="mono muted" x="244" y="318">Cross-vendor</text>
+    <rect class="focus" x="24" y="257" width="180" height="93"/>
+    <text class="on-green" x="40" y="290" font-size="17">SHA-bound merge</text>
+    <text class="mono on-green" x="40" y="318">&lt;3 min</text>
+    <g class="lock" fill="none" stroke="#F6F4EF" stroke-width="2">
+      <rect x="170" y="309" width="15" height="12"/>
+      <path d="M173 309V305a4.5 4.5 0 0 1 9 0v4"/>
+    </g>
+  </g>
+  <rect class="cursor" x="-5" y="-5" width="10" height="10"/>
+</svg>

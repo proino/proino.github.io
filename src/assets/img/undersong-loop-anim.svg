@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="570" viewBox="0 0 840 570" role="img" aria-labelledby="title desc">
+  <title id="title">Dual-path conversation and hybrid judge</title>
+  <desc id="desc">Hold-to-speak uses an eight-megabyte ONNX endpoint model. An editable transcript is checked for recognition slips before the reply stream and JSON correction run in parallel. The next-day retest flags reversed negation before LLM rubric scoring.</desc>
+  <style>
+    svg { font-family: Archivo, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    text { fill: #1F2E28; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .muted { fill: #2F5245; }
+    .card { fill: #F6F4EF; stroke: #2F5245; stroke-width: 2; }
+    .on-green { fill: #F4ECDC; }
+    .wire { fill: none; stroke: #2F5245; stroke-width: 2; }
+    .wave rect { transform-box: fill-box; transform-origin: center; animation: listen 1.6s ease-in-out infinite alternate; }
+    .wave rect:nth-child(2n) { animation-delay: -.8s; }
+    .token { animation: token 6s linear infinite; }
+    .token.correction { animation-delay: -.45s; }
+    .gate { animation: evaluate 6s ease-in-out infinite; }
+    @keyframes listen { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+    @keyframes token {
+      0%, 17% { transform: translateX(0); opacity: 0; }
+      21% { opacity: 1; }
+      55% { transform: translateX(330px); opacity: 1; }
+      61%, 100% { transform: translateX(330px); opacity: 0; }
+    }
+    @keyframes evaluate { 0%, 59%, 100% { stroke-width: 2; } 68%, 86% { stroke-width: 4; } }
+    @media (prefers-reduced-motion: reduce) {
+      .wave rect, .gate { animation: none; }
+      .token { display: none; }
+    }
+  </style>
+  <rect width="840" height="570" fill="#F4ECDC"/>
+  <text class="mono muted" x="24" y="37" font-size="17">UNDERSONG / SPOKEN PRACTICE</text>
+  <text x="24" y="75" font-size="32" font-weight="700">A conversation with two output paths</text>
+  <path d="M24 94H816" stroke="#1F2E28" stroke-width="2"/>
+
+  <path class="wire" d="M219 174H239M502 174H522M662 236V258H216V278M624 258V278"/>
+  <g font-size="22" font-weight="700">
+    <rect class="card" x="24" y="112" width="195" height="124"/>
+    <text x="40" y="151">Hold to speak</text>
+    <text class="mono muted" x="40" y="181" font-size="17" font-weight="400">8 MB ONNX</text>
+    <g class="wave" fill="#2F5245">
+      <rect x="40" y="199" width="4" height="12"/>
+      <rect x="48" y="195" width="4" height="20"/>
+      <rect x="56" y="191" width="4" height="28"/>
+      <rect x="64" y="197" width="4" height="16"/>
+      <rect x="72" y="201" width="4" height="8"/>
+    </g>
+
+    <rect class="card" x="239" y="112" width="263" height="124"/>
+    <text x="255" y="151">Editable transcript</text>
+    <text x="255" y="190" font-size="21" font-weight="400" lang="zh-CN">说不出来先说中文</text>
+    <path d="M255 207H486" stroke="#C9C4B8"/>
+
+    <rect class="card" x="522" y="112" width="294" height="124"/>
+    <text x="538" y="151">Recognition check</text>
+    <text class="mono muted" x="538" y="180" font-size="17" font-weight="400">Whisper word confidence</text>
+    <text class="mono muted" x="538" y="207" font-size="17" font-weight="400">Metaphone + Pinyin</text>
+
+    <rect x="24" y="278" width="384" height="92" fill="#2F5245"/>
+    <text class="on-green" x="44" y="314">LLM reply stream</text>
+    <rect class="card" x="432" y="278" width="384" height="92"/>
+    <text x="452" y="314">Correction JSON</text>
+  </g>
+  <path d="M44 342H388" stroke="#F4ECDC" stroke-opacity=".5"/>
+  <path d="M452 342H796" stroke="#2F5245" stroke-opacity=".5"/>
+  <rect class="token" x="44" y="338" width="10" height="8" fill="#F4ECDC"/>
+  <rect class="token correction" x="452" y="338" width="10" height="8" fill="#2F5245"/>
+
+  <text class="mono muted" x="24" y="419" font-size="17">NEXT-DAY RETEST</text>
+  <text x="211" y="419" font-size="20" lang="zh-CN">隔天再考</text>
+  <rect class="gate card" x="24" y="438" width="510" height="102"/>
+  <text x="44" y="475" font-size="23" font-weight="700">Deterministic polarity check</text>
+  <text class="mono muted" x="44" y="507" font-size="17">“didn't” or “not” flips meaning → reject</text>
+  <path class="wire" d="M534 490H558m-6-6 6 6-6 6"/>
+  <rect class="card" x="559" y="438" width="257" height="102"/>
+  <text x="579" y="475" font-size="23" font-weight="700">LLM judge</text>
+  <text class="mono muted" x="579" y="507" font-size="17">Score against rubric</text>
+</svg>

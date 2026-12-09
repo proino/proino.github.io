@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="552" viewBox="0 0 560 552" role="img" aria-labelledby="title desc">
+  <title id="title">Four-tier orchestration and event bus</title>
+  <desc id="desc">Owner decision cards go to a global coordinator and project coordinators, with an operations bot. Linear controls state, Orca dispatches and reconciles, and GitHub gates merges. Workers execute in ephemeral card worktrees.</desc>
+  <style>
+    svg { font-family: Archivo, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    text { fill: #161817; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .muted { fill: #555A56; }
+    .on-green { fill: #F6F4EF; }
+    .card { fill: #EDEAE1; stroke: #C9C4B8; }
+    .wire { fill: none; stroke: #1B4D3E; stroke-width: 2; }
+    .signal { fill: none; stroke: #1B4D3E; stroke-width: 4; stroke-dasharray: 16 190; animation: flow 5s linear infinite; }
+    .bus { animation: reconcile 5s ease-in-out infinite; }
+    @keyframes flow { to { stroke-dashoffset: -206; } }
+    @keyframes reconcile { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .signal { display: none; } .bus { animation: none; } }
+  </style>
+  <rect width="560" height="552" fill="#F6F4EF"/>
+  <text class="mono muted" x="24" y="35" font-size="17">ORCHESTRATION / EVENT BUS</text>
+  <text x="24" y="72" font-size="30" font-weight="700">Four-tier dispatch</text>
+  <path d="M24 90H536" stroke="#161817" stroke-width="2"/>
+  <path class="wire" d="M280 157V176M280 226V245M280 245H140V258M280 245H454V258M140 310V326H454V310M280 326V344M103 344H457M103 344V356M280 344V356M457 344V356M103 436V449H457V436M280 436V480"/>
+  <path class="signal" d="M280 157V176M280 226V258M280 310V356M280 436V480"/>
+
+  <g font-size="21" font-weight="700">
+    <rect class="card" x="96" y="107" width="368" height="50"/>
+    <text x="116" y="139">Owner</text>
+    <text class="mono muted" x="238" y="139" font-size="17" font-weight="400">Decision cards</text>
+
+    <rect class="card" x="96" y="176" width="368" height="50"/>
+    <text x="116" y="208">Global coordinator</text>
+    <text class="mono muted" x="320" y="207" font-size="15" font-weight="400">Rules + drift</text>
+
+    <rect class="card" x="24" y="258" width="315" height="52"/>
+    <text x="44" y="290">2 project coordinators</text>
+    <rect class="card" x="354" y="258" width="182" height="52"/>
+    <text x="374" y="290">1 ops bot</text>
+
+    <rect class="card" x="24" y="356" width="158" height="80"/>
+    <text x="40" y="388">Linear</text>
+    <text class="mono muted" x="40" y="414" font-size="15" font-weight="400">State authority</text>
+    <rect class="bus" x="201" y="356" width="158" height="80" fill="#1B4D3E"/>
+    <text class="on-green" x="217" y="388">Orca</text>
+    <text class="mono on-green" x="217" y="414" font-size="15" font-weight="400">5 min reconcile</text>
+    <rect class="card" x="378" y="356" width="158" height="80"/>
+    <text x="394" y="388">GitHub</text>
+    <text class="mono muted" x="394" y="414" font-size="15" font-weight="400">PR gate</text>
+
+    <rect class="card" x="96" y="480" width="368" height="48"/>
+    <text x="116" y="511">Ephemeral per-card worktrees</text>
+  </g>
+</svg>

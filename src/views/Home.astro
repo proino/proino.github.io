@@ -1,58 +1,132 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import WorkList from '../components/WorkList.astro';
 import PostList from '../components/PostList.astro';
 import { T, href, getWorks, getNotes, type Lang } from '../i18n';
-import stand from '../assets/img/character/natsume-stand.png';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = T[lang];
 const works = await getWorks(lang);
 const notes = (await getNotes(lang)).slice(0, 3);
+const eyebrow = 'MONASH UNIVERSITY MALAYSIA · MASTER OF AI · SEMESTER 1 RESEARCH STREAM';
+const posterSub = 'RESEARCH STREAM CANDIDATE';
+const posterRows = [
+  ['CAMPUS', 'Monash Malaysia'],
+  ['STREAM', 'S1 Research'],
+  ['FOCUS 01', 'Multi-Agent Systems'],
+  ['FOCUS 02', 'LLM-as-a-Judge'],
+];
 const C = {
   zh: {
-    eyebrow: 'Monash University · 人工智能硕士',
-    role: '搭建并评估大模型系统',
-    lede: '我在找 Semester 1 Research Stream 的导师和课题，关注多智能体系统和 LLM-as-a-Judge 评测。我做过大模型工具的交互设计、模型接入和延迟测试，也根据使用记录模拟桌面助手何时会打扰用户。我有一篇 EI 会议论文和三年多量化研究经验，包括策略回测和绩效归因。',
-    see: '看作品',
-    cv: '邮件索取简历',
-    desc: 'Proino 在 Monash University 攻读人工智能硕士，正在找 Semester 1 Research Stream 的导师和课题，关注多智能体系统和 LLM-as-a-Judge 评测。',
-    alt: '夏目的立绘：长发、女仆装的 Q 版角色',
+    h1: '把多智能体失控现场，变成可验证的评测与执行闭环。',
+    intro: '在读人工智能硕士，研究方向聚焦多智能体系统与 LLM-as-a-Judge 评测可靠性。过往在系统软件开发与量化投研中习惯把复杂流程拆解为可审计模块：三厂商跨模型盲审验收、349 个两周合并 PR 的多智能体研发管线，以及经过 136,171 帧差分对照验证的原生动作引擎。',
+    ctaPrimary: '查看四大核心系统',
+    ctaSecondary: '学术背景与研究契合',
+    focusHeading: '研究切入点',
+    focusCards: [
+      {
+        idx: '01',
+        title: 'Multi-Agent Systems',
+        desc: '围绕事件驱动的状态交接、并发配额与屏幕租约隔离、跨项目配置漂移守卫，把真实多智能体协作中的阻塞与竞态转为显式护栏。',
+        linkLabel: '多智能体研发闭环 →',
+        path: '/work/multi-agent-dev',
+      },
+      {
+        idx: '02',
+        title: 'LLM-as-a-Judge & Verification',
+        desc: '探索作者与评审模型跨厂商隔离、基于时间轴证据的强制引用，以及用确定性规则与差分 Oracle 兜底大模型语义误判。',
+        linkLabel: '桌面 Agent 与语音评测 →',
+        path: '/work/natsume',
+      },
+    ],
+    worksLabel: '01 / 核心系统目录',
+    postsLabel: '02 / 研究随笔',
   },
   en: {
-    eyebrow: 'Monash University · Master of AI',
-    role: 'Building and evaluating LLM systems',
-    lede: 'I’m looking for a Semester 1 Research Stream supervisor and project in multi-agent systems or LLM-as-a-judge evaluation. I’ve designed and built LLM tools, measured latency, and used logs to simulate interruptions. I have an EI-indexed conference paper and over three years of quant research experience in backtesting and performance attribution.',
-    see: 'See the work',
-    cv: 'Request my CV',
-    desc: 'Proino is a Master of AI student at Monash University seeking a Semester 1 Research Stream project in multi-agent systems or LLM-as-a-judge evaluation.',
-    alt: 'Natsume, a chibi character with long hair in a maid outfit',
+    h1: 'Turning multi-agent failure modes into auditable evaluation loops.',
+    intro: 'Master of AI candidate preparing for Semester 1 Research Stream supervision in Multi-Agent Systems and LLM-as-a-Judge reliability. My engineering background spans cross-vendor agent orchestration (349 PRs merged in 14 days under SHA-bound human/agent gates), a Rust+wgpu desktop agent verified across 136,171 differential frames, and systematic multi-asset CTA execution.',
+    ctaPrimary: 'Inspect Four Systems',
+    ctaSecondary: 'Research Profile & CV',
+    focusHeading: 'Research Focus',
+    focusCards: [
+      {
+        idx: '01',
+        title: 'Multi-Agent Systems',
+        desc: 'Event-bus handoffs, bounded concurrency and exclusive device leases, and drift checks designed from observed stalls, race conditions, and silent queue starvation.',
+        linkLabel: 'Inspect Orchestration Pipeline →',
+        path: '/work/multi-agent-dev',
+      },
+      {
+        idx: '02',
+        title: 'LLM-as-a-Judge & Verification',
+        desc: 'Cross-vendor writer/evaluator separation, timestamped multimodal verdicts, and deterministic polarity or differential-oracle guards against judge hallucination.',
+        linkLabel: 'Inspect Differential & Voice Gates →',
+        path: '/work/natsume',
+      },
+    ],
+    worksLabel: '01 / Systems Directory',
+    postsLabel: '02 / Research Notes',
   },
 }[lang];
 ---
-<Base lang={lang} description={C.desc}>
-  <section class="hero"><div class="wrap">
-    <div class="text">
-      <div class="eyebrow">{C.eyebrow}</div>
-      <h1>Proino <span class="role">{C.role}</span></h1>
-      <p class="lede">{C.lede}</p>
-      <div class="actions">
-        <a class="btn solid arrow" href={href(lang, '/work')}><span>{C.see}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn line" href={href(lang, '/about') + '#cv'}>{C.cv}</a>
+<Base lang={lang} description={C.intro}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow" lang="en">{eyebrow}</p>
+        <h1>{C.h1}</h1>
+        <p class="lede">{C.intro}</p>
+        <div class="actions">
+          <a class="btn solid" href={href(lang, '/work')}>{C.ctaPrimary}</a>
+          <a class="btn line" href={href(lang, '/about')}>{C.ctaSecondary}</a>
+        </div>
+      </div>
+      <div class="research-poster" lang="en">
+        <div class="poster-band">
+          <div class="poster-mark">S1</div>
+          <p class="eyebrow">{posterSub}</p>
+        </div>
+        <dl class="poster-rows">
+          {posterRows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
       </div>
     </div>
-    <figure class="figure"><div class="art"><Image src={stand} alt={C.alt} width={180} densities={[1, 2]} loading="eager" /></div><figcaption>{t.fanworkFig}</figcaption></figure>
-  </div></section>
+  </section>
 
-  <section class="block"><div class="wrap">
-    <div class="block-label">{t.work}<span class="more"><a href={href(lang, '/work')}>{t.allWork}</a></span></div>
-    <WorkList lang={lang} works={works} />
-  </div></section>
+  <section class="focus-strip" aria-labelledby="research-focus">
+    <div class="wrap">
+      <h2 class="eyebrow" id="research-focus">{C.focusHeading}</h2>
+      {C.focusCards.map((focus) => (
+        <div class="focus-card">
+          <span class="index" aria-hidden="true">{focus.idx}</span>
+          <h3 lang="en">{focus.title}</h3>
+          <p>{focus.desc}</p>
+          <a href={href(lang, focus.path)}>{focus.linkLabel}</a>
+        </div>
+      ))}
+    </div>
+  </section>
 
-  {notes.length > 0 && <section class="block"><div class="wrap">
-    <div class="block-label">{t.notes}<span class="more"><a href={href(lang, '/notes')}>{t.allNotes}</a></span></div>
-    <PostList lang={lang} items={notes} />
-  </div></section>}
+  <section class="block">
+    <div class="wrap">
+      <div class="block-label">
+        <h2>{C.worksLabel}</h2>
+        <a class="more" href={href(lang, '/work')}>{t.viewAll}</a>
+      </div>
+      <div class="block-body"><WorkList lang={lang} works={works} /></div>
+    </div>
+  </section>
+
+  {notes.length > 0 && (
+    <section class="block">
+      <div class="wrap">
+        <div class="block-label">
+          <h2>{C.postsLabel}</h2>
+          <a class="more" href={href(lang, '/notes')}>{t.moreNotes}</a>
+        </div>
+        <div class="block-body"><PostList lang={lang} items={notes} /></div>
+      </div>
+    </section>
+  )}
 </Base>

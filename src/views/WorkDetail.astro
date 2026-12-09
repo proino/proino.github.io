@@ -13,76 +13,102 @@ const { Content } = await render(entry);
 const hasProcess = d.role || d.decisions.length || d.stats.length || d.results || d.stack || d.links.length;
 ---
 <Base lang={lang} title={d.title} description={d.summary.replace(/【[^】]*】/g, '')} nav="work" ogType="article">
-  <section class="pagehead"><div class="wrap">
-    <a class="back" href={href(lang, '/work')}>{t.back} {t.work}</a>
-    <h1>{d.title}</h1>
-    <p><Todo text={d.lede} /></p>
-  </div></section>
+  <section class="pagehead">
+    <div class="wrap">
+      <a class="back" href={href(lang, '/work')}>{t.back} {t.work}</a>
+      <h1>{d.title}</h1>
+      <p class="lede"><Todo text={d.lede} /></p>
+      {d.figs.length > 0 && (
+        <dl class="kpi-strip" style={`--kpi-columns: ${Math.min(d.figs.length, 4)}`}>
+          {d.figs.map((f) => <div><dt>{f.label}</dt><dd><Todo text={f.value} /></dd></div>)}
+        </dl>
+      )}
+    </div>
+  </section>
 
   {d.shots.length > 0 && (
-    <section class="block"><div class="wrap">
-      <div class="block-label">{t.demo}</div>
-      <div class="shots">
-        {d.shots.map((s) => (
-          <figure class={`shot${s.wide ? ' wide' : ''}`}>
-            {s.src ? (
-              <div class={`frame${s.paper ? ' paper' : ''}`}>
-                <Image src={s.src} alt={s.alt} widths={[480, 960, s.src.width].filter((w, i, a) => w <= s.src!.width && a.indexOf(w) === i)} sizes={s.wide ? '(max-width: 1040px) 100vw, 850px' : '(max-width: 720px) 100vw, 420px'} />
+    <section class="block">
+      <div class="wrap">
+        <h2 class="block-label">{t.demo}</h2>
+        <div class="block-body shots">
+          {d.shots.map((s, i) => (
+            <figure class:list={['shot', { wide: s.wide }]}>
+              <div class:list={['shot-frame', { paper: s.paper, empty: !s.video && !s.src }]}>
+                {s.video ? (
+                  <video autoplay loop muted playsinline controls preload="metadata" poster={s.poster} aria-label={s.alt || s.caption}>
+                    <source src={s.video} />
+                  </video>
+                ) : s.src ? (
+                  <Image src={s.src} alt={s.alt} />
+                ) : (
+                  <Todo text={s.caption} />
+                )}
               </div>
-            ) : (
-              <div class="frame empty"><Todo text={s.caption} /></div>
-            )}
-            {s.src && <figcaption>{s.caption}</figcaption>}
-          </figure>
-        ))}
+              <figcaption>
+                <span class="index">FIG. {String(i + 1).padStart(2, '0')}</span>
+                {(s.src || s.video) && <span>{s.caption}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
-    </div></section>
+    </section>
   )}
 
   {d.parts.length > 0 && (
-    <section class="block"><div class="wrap">
-      <div class="block-label">{d.partsLabel ?? (lang === 'zh' ? '组成' : 'PARTS')}</div>
-      <ul class="parts">
-        {d.parts.map((p) => <li><b>{p.name}</b><span><Todo text={p.desc} /></span></li>)}
-      </ul>
-    </div></section>
+    <section class="block">
+      <div class="wrap">
+        <h2 class="block-label">{d.partsLabel ?? (lang === 'zh' ? '组成' : 'Parts')}</h2>
+        <div class="block-body">
+          <ol class="parts" role="list">
+            {d.parts.map((p, i) => (
+              <li>
+                <span class="index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{p.name}</h3>
+                <p><Todo text={p.desc} /></p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
   )}
 
   {hasProcess && (
-    <section class="block"><div class="wrap">
-      <div class="block-label">{t.process}</div>
-      <div class="rows">
-        {d.role && <div class="row"><h4>{t.roleL}</h4><p><Todo text={d.role} /></p></div>}
-        {d.decisions.length > 0 && (
-          <div class="row"><h4>{t.decisionsL}</h4><ul>{d.decisions.map((x) => <li><Todo text={x} /></li>)}</ul></div>
-        )}
-        {(d.stats.length > 0 || d.results) && (
-          <div class="row"><h4>{t.resultsL}</h4>
-            {d.stats.length > 0 ? (
-              <div class="stats">{d.stats.map((s) => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}</div>
-            ) : (
-              <p><Todo text={d.results!} /></p>
-            )}
-          </div>
-        )}
-        {d.stack && <div class="row"><h4>{t.stackL}</h4><p>{d.stack}</p></div>}
-        {d.links.length > 0 && (
-          <div class="row"><h4>{t.linksL}</h4><p>{d.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</p></div>
-        )}
+    <section class="block">
+      <div class="wrap">
+        <h2 class="block-label">{t.process}</h2>
+        <div class="block-body rows">
+          {d.role && <div class="row"><h3>{t.roleL}</h3><p><Todo text={d.role} /></p></div>}
+          {d.decisions.length > 0 && (
+            <div class="row"><h3>{t.decisionsL}</h3><ul>{d.decisions.map((x) => <li><Todo text={x} /></li>)}</ul></div>
+          )}
+          {(d.stats.length > 0 || d.results) && (
+            <div class="row">
+              <h3>{t.resultsL}</h3>
+              <div class="results">
+                {d.stats.length > 0 && (
+                  <dl class="stats">{d.stats.map((s) => <div><dt>{s.label}</dt><dd><Todo text={s.value} /></dd></div>)}</dl>
+                )}
+                {d.results && <p><Todo text={d.results} /></p>}
+              </div>
+            </div>
+          )}
+          {d.stack && <div class="row"><h3>{t.stackL}</h3><p><Todo text={d.stack} /></p></div>}
+          {d.links.length > 0 && (
+            <div class="row"><h3>{t.linksL}</h3><p>{d.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</p></div>
+          )}
+        </div>
       </div>
-    </div></section>
+    </section>
   )}
 
   {entry.body?.trim() && (
-    <section class="block"><div class="wrap">
-      <div class="block-label">{t.details}</div>
-      <div class="article"><Content /></div>
-    </div></section>
-  )}
-
-  {d.fanwork && (
-    <section class="block credit"><div class="wrap">
-      <p>{t.fanwork}</p>
-    </div></section>
+    <section class="block">
+      <div class="wrap">
+        <h2 class="block-label">{t.details}</h2>
+        <div class="block-body article"><Content /></div>
+      </div>
+    </section>
   )}
 </Base>

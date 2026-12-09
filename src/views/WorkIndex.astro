@@ -8,18 +8,21 @@ const { lang } = Astro.props;
 const t = T[lang];
 const works = await getWorks(lang);
 const C = {
-  zh: { h: '作品', p: '每个作品都写清三件事：解决什么问题，我做了什么，结果是多少。' },
-  en: { h: 'Work', p: 'Each project answers three questions: what problem it solves, what I did, and what the numbers say.' },
+  zh: { h: '工程系统与实证档案', p: '每个项目按研究与工程标准记录三项核心事实：需要解决的系统瓶颈、关键机制与护栏设计、以及可复核的实测数据。', label: '系统目录' },
+  en: { h: 'Systems & Empirical Archive', p: 'Each entry documents three essentials: the bottleneck investigated, the verification and guardrail architecture built, and observed metrics.', label: 'Systems Directory' },
 }[lang];
 ---
 <Base lang={lang} title={t.work} description={C.p} nav="work">
-  <section class="pagehead"><div class="wrap">
-    <div class="eyebrow">{t.work}</div>
-    <h1>{C.h}</h1>
-    <p>{C.p}</p>
-  </div></section>
-  <section class="block"><div class="wrap">
-    <div class="block-label">{t.all}</div>
-    <WorkList lang={lang} works={works} />
-  </div></section>
+  <section class="pagehead">
+    <div class="wrap">
+      <h1>{C.h}</h1>
+      <p class="lede">{C.p}</p>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <h2 class="block-label">{C.label}</h2>
+      <div class="block-body"><WorkList lang={lang} works={works} /></div>
+    </div>
+  </section>
 </Base>

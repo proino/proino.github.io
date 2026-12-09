@@ -1,5 +1,5 @@
 ---
-import { T, noteHref, fmtDate, readingMinutes, type Lang, type NoteItem } from '../i18n';
+import { T, noteHref, fmtDate, readingMinutes, tagName, type Lang, type NoteItem } from '../i18n';
 
 interface Props { lang: Lang; items: NoteItem[] }
 const { lang, items } = Astro.props;
@@ -8,12 +8,12 @@ const t = T[lang];
 {items.length === 0 ? (
   <p class="empty-note">{t.noNotes}</p>
 ) : (
-  <ol class="posts">
+  <ol class="posts" role="list">
     {items.map((it) => {
       const d = it.entry.data;
       const len = d.kind === 'video' ? d.video?.duration ?? '' : `${readingMinutes(it.entry.body)} ${t.min}`;
       return (
-        <li class="post" data-tags={d.tags.join(' ')} data-kind={d.kind}>
+        <li class="post" data-tags={JSON.stringify(d.tags)} data-kind={d.kind}>
           <time datetime={fmtDate(d.date)}>{fmtDate(d.date)}</time>
           <div>
             <h3><a href={noteHref(lang, it)} lang={it.foreign ? (lang === 'zh' ? 'en' : 'zh-CN') : undefined}>{d.title}</a></h3>
@@ -22,7 +22,7 @@ const t = T[lang];
           <div class="meta">
             {d.kind === 'video' ? <span class="kind video">{t.video}</span> : <span class="kind">{t.essay}</span>}
             <span>{len}</span>
-            {d.tags.map((g) => <span class="tag">{t.tagNames[g]}</span>)}
+            {d.tags.map((g) => <span class="tag">{tagName(lang, g)}</span>)}
             {it.foreign && <span class="foreign">· {t.onlyIn}</span>}
             {d.draft && <span class="todo">· {t.draft}</span>}
           </div>

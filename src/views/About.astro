@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import siteConfig from '../../site.config.mjs';
 import { T, type Lang } from '../i18n';
 
@@ -9,135 +8,100 @@ const { lang } = Astro.props;
 const t = T[lang];
 const C = {
   zh: {
-    p: '我在 Monash University 攻读人工智能硕士，正在找 Semester 1 Research Stream 的导师和课题。本科读软件工程（工学学士，2017.09–2021.06），有一篇 EI 会议论文，做过三年多量化研究，包括策略回测和实盘绩效归因。我从交互设计到模型接入搭建了一个大模型桌面助手，测量启动器的打开耗时，并用一天的使用记录模拟助手会在什么时候打断用户。',
-    glance: '概况',
+    profile: '01 / 关于',
+    bio: '我在 Monash University Malaysia 攻读人工智能硕士，正在申请 Semester 1 Research Stream 的导师与课题。本科为软件工程工学学士，曾获国家奖学金与 MCM/ICM Meritorious Winner。转向 AI 研究前，我从事三年多多资产量化交易与执行工程，覆盖研究、回测、上线、实盘监控与归因。',
     facts: [
-      ['在读', 'Monash University 人工智能硕士（Master of AI）'],
-      ['经历', '两家量化机构，三年多'],
-      ['在找', 'Semester 1 Research Stream 导师与研究课题'],
+      ['在读项目', 'Monash Malaysia Master of AI'],
+      ['申请阶段', 'Semester 1 Research Stream'],
+      ['研究核心', '多智能体协同 · AI 评测可靠性'],
+      ['工程背景', '软件工程本科 · 量化投研与 Agent 系统'],
     ],
-    research: '研究兴趣',
+    research: '02 / 研究兴趣',
     interests: [
-      ['多智能体系统', '研究智能体如何交互、协调和作出策略决策，以及这些行为如何影响系统可靠性。'],
-      ['LLM-as-a-Judge 与 AI 评测', '通过受控实验检验大模型裁判的可靠性，分析其失效模式。'],
+      ['Multi-Agent Orchestration, Memory & Guardrails', '假设可重放的交接记录、持久任务状态和独占设备租约能减少任务搁置、重复执行与交接错误。第一学期可在同一任务集注入中断，对照基线测量完成率与恢复时间。第二学期可验证护栏在跨项目负载下的作用。'],
+      ['LLM-as-a-Judge & Verification Reliability', '假设跨厂商独立评审结合强制证据引用与确定性校验，能减少错误放行。第一学期可用人工标注审计样本，对比评审方案的误放率和一致性。第二学期可扩展到语音与屏幕录制，并测量成本和延迟。'],
     ],
-    experience: '经历',
-    roles: [
-      {
-        dates: '2024.12–2025.07',
-        title: '量化交易员 · 量化投资机构（中美多资产）',
-        summary: '构建并管理覆盖股指、美国长期国债和黄金期货的组合。结合宏观指标和跨市场相关性做回测与情景分析，为资产配置提供依据。与数据和研究团队合作搭建低延迟数据管道，实时监控久期、贝塔和汇率敞口。',
-      },
-      {
-        dates: '2022.04–2024.11',
-        title: '量化交易员 · 量化研究与投资机构（国内期货与固收）',
-        summary: '研究、回测并上线中国国债期货（T、TL）和黄金期货（AU）的日频和周频 CTA 策略，跟踪滑点、成交率和绩效归因。搭建量化研究流程，用大模型辅助编程和文档工作。与固收研究员改进城投债 G 利差模型，制作区域信用利差看板。',
-      },
-      {
-        dates: '2019–2020',
-        title: '技术部负责人 · 校级网络平台',
-        summary: '带领 6 人团队监控服务器、维护数据库和更新安全补丁，学期内核心服务可用率达 99%。引入工单流程，根据用户反馈改进平台，并组织后端工具和网络安全培训。',
-      },
-    ],
-    skills: '技能',
+    background: '03 / 经历与能力',
     rows: [
-      ['常用', 'Python（vn.py · pandas · numba）· Lua · JavaScript / TypeScript · SQL · 大模型 API（DeepSeek 等）'],
-      ['量化与数据', '因子检验 · 策略回测 · 实盘监控与风控 · Wind · iFind · Bloomberg API'],
-      ['用过', 'Java Spring Boot · Scala Spark · Vue 3 · Swift · MySQL · MongoDB · Redis · LaTeX · 事件驱动架构 · RESTful API 设计 · 函数式编程'],
-      ['其他', 'CFA 一级 · 雅思 6.5 · 一篇 EI 会议论文 · 一项软件著作权 · 全国大学生数学建模竞赛省一等奖'],
+      ['量化研究与多资产 CTA', '研究、回测并上线国债及黄金期货 CTA，管理股指、美债与黄金的跨市场敞口，并跟踪滑点、成交率与实盘归因。'],
+      ['Agent 系统与差分验证', '在跨厂商研发流程中用提交 SHA 绑定验收，并以差分 Oracle 对照 Rust + wgpu 桌面引擎的动作行为。'],
+      ['软件工程基础', '担任校 ACM 队教练与创新实验室负责人，组织算法训练及团队软件开发。'],
+      ['荣誉与成果', '国家奖学金 · MCM/ICM Meritorious Winner · IEEE 研讨会论文（EI 检索）'],
+      ['技术栈', 'Python / FastAPI / pandas / vnpy · Rust / wgpu / WASM · TypeScript / Vue 3 / Astro · 多智能体编排 / Pytest / Vitest'],
     ],
-    cvL: '简历',
-    cv: '简历里有真名和完整经历，不在网上公开。发邮件给我，我会直接回你 PDF。',
-    mail: '写邮件',
-    subject: '想要一份简历',
+    cv: '学术交流与简历',
+    mail: '邮件联系与索取简历',
+    subject: 'Research Stream / 简历',
   },
   en: {
-    p: 'I’m pursuing a Master of AI at Monash University and looking for a Semester 1 Research Stream supervisor and project. My background includes a B.Eng. in Software Engineering (2017.09–2021.06), an EI-indexed conference paper, and over three years of quantitative research, including strategy backtesting and live performance attribution. I built an LLM desktop assistant from interface design to model integration, measured launcher latency, and used a full day of usage logs to simulate when the assistant would interrupt.',
-    glance: 'AT A GLANCE',
+    profile: '01 / Profile',
+    bio: 'I am pursuing a Master of AI at Monash University Malaysia and seeking Semester 1 Research Stream supervision. I hold a B.Eng. in Software Engineering and received a National Scholarship and an MCM/ICM Meritorious Winner award. Before returning to AI research, I spent over three years in multi-asset quant trading and execution engineering, from strategy research and backtesting through deployment, live monitoring, and attribution.',
     facts: [
-      ['Studying', 'Master of AI, Monash University'],
-      ['Experience', '3+ years at two quant firms'],
-      ['Looking for', 'Semester 1 Research Stream supervisor & project'],
+      ['Program', 'Master of AI, Monash Malaysia'],
+      ['Track', 'Semester 1 Research Stream'],
+      ['Focus', 'Multi-Agent Systems · LLM Evaluation'],
+      ['Background', 'B.Eng. Software · Quant & Agent Systems'],
     ],
-    research: 'Research interests',
+    research: '02 / Research Questions',
     interests: [
-      ['Multi-Agent Systems', 'How agents interact, coordinate, and make strategic decisions, and how those behaviors affect system reliability.'],
-      ['LLM-as-a-Judge & AI Evaluation', 'Controlled experiments to assess the reliability of LLM judges and identify their failure modes.'],
+      ['Multi-Agent Orchestration, Memory & Guardrails', 'Do replayable handoffs, durable task state, and exclusive device leases reduce stalled or duplicated runs? A semester study could inject failures into a fixed task set and measure completion and recovery against a baseline. A second semester could test the guardrails under cross-project load.'],
+      ['LLM-as-a-Judge & Verification Reliability', 'Do independent cross-vendor judges reduce false passes when required to cite evidence and satisfy deterministic checks? A semester study could compare false-pass rates and agreement on human-labeled cases. A second semester could extend the test to voice and screen recordings and measure cost and latency.'],
     ],
-    experience: 'EXPERIENCE',
-    roles: [
-      {
-        dates: '2024.12–2025.07',
-        title: 'Quantitative Trader · Quant Investment Firm (China / U.S. Markets)',
-        summary: 'Built and managed a portfolio spanning equity indices, long-duration U.S. Treasuries, and gold futures. Used macro indicators and cross-market correlations to backtest allocations and model regime shifts. Worked with data and research teams on low-latency data pipelines and monitored duration, beta, and currency exposure in real time.',
-      },
-      {
-        dates: '2022.04–2024.11',
-        title: 'Quantitative Trader · Quant Research & Trading Firm (China Futures & Fixed Income)',
-        summary: 'Researched, backtested, and deployed daily and weekly CTA strategies for Chinese government bond futures (T, TL) and gold futures (AU), tracking slippage, fill rates, and performance attribution. Built quant research pipelines and used LLMs to assist with coding and documentation. Worked with fixed-income researchers to improve LGFV bond G-spread models and built a dashboard for regional credit spreads.',
-      },
-      {
-        dates: '2019–2020',
-        title: 'Head of Technical Department · Campus Online Platform',
-        summary: 'Led a six-person team monitoring servers, maintaining databases, and applying security patches, with 99% uptime for core services during academic terms. Introduced issue tracking, improved the platform using feedback, and ran workshops on backend tools and cybersecurity.',
-      },
-    ],
-    skills: 'SKILLS',
+    background: '03 / Background',
     rows: [
-      ['DAILY', 'Python (vn.py · pandas · numba) · Lua · JavaScript / TypeScript · SQL · LLM APIs (DeepSeek and others)'],
-      ['QUANT & DATA', 'Factor testing · strategy backtesting · live monitoring and risk controls · Wind · iFind · Bloomberg API'],
-      ['USED', 'Java Spring Boot · Scala Spark · Vue 3 · Swift · MySQL · MongoDB · Redis · LaTeX · event-driven architecture · RESTful API design · functional programming'],
-      ['OTHER', 'CFA Level I · IELTS Academic 6.5 · one EI-indexed conference paper · one software copyright registration · provincial first prize in the China Undergraduate Mathematical Contest in Modeling'],
+      ['Quantitative Research & Multi-Asset CTA', 'Researched, backtested, and deployed bond and gold futures strategies. Managed exposure across equity indices, U.S. Treasuries, and gold, and tracked slippage, fills, and live attribution.'],
+      ['Agentic Systems & Differential Verification', 'Bound cross-vendor acceptance to commit SHAs and used a differential oracle to verify the behavior of a native Rust + wgpu desktop engine.'],
+      ['Software Engineering Foundation', 'Trained the university ACM team and led an innovation lab, organizing algorithm practice and team software development.'],
+      ['Honors & Recognition', 'National Scholarship · MCM/ICM Meritorious Winner · EI-indexed IEEE workshop paper'],
+      ['Technical Stack', 'Python / FastAPI / pandas / vnpy · Rust / wgpu / WASM · TypeScript / Vue 3 / Astro · Multi-Agent Orchestration / Pytest / Vitest'],
     ],
-    cvL: 'CV',
-    cv: "My CV has my full name and history, so it isn't public. Email me and I'll send the PDF.",
-    mail: 'Write an email',
-    subject: 'CV request',
+    cv: 'Correspondence & CV',
+    mail: 'Email for a CV',
+    subject: 'Research Stream / CV',
   },
 }[lang];
 ---
-<Base lang={lang} title={t.about} description={C.p} nav="about">
-  <section class="pagehead"><div class="wrap">
-    <div class="eyebrow">{t.about}</div>
-    <h1>Proino</h1>
-    <p>{C.p}</p>
-  </div></section>
-  <section class="block"><div class="wrap">
-    <div class="block-label">{C.glance}</div>
-    <dl class="facts">
-      {C.facts.map(([k, v]) => <div><dt>{k}</dt><dd><Todo text={v} /></dd></div>)}
-    </dl>
-  </div></section>
-  <section class="block"><div class="wrap">
-    <div class="block-label">{C.research}</div>
-    <div class="rows">
-      {C.interests.map(([topic, summary]) => (
-        <div class="row"><h4>{topic}</h4><p>{summary}</p></div>
-      ))}
+<Base lang={lang} title={t.about} description={C.bio} nav="about">
+  <section class="pagehead">
+    <div class="wrap">
+      <h1>{t.brand}</h1>
+      <p class="lede" lang="en">{t.tagline}</p>
     </div>
-  </div></section>
-  <section class="block"><div class="wrap">
-    <div class="block-label">{C.experience}</div>
-    <div class="rows">
-      {C.roles.map(({ dates, title, summary }) => (
-        <div class="row">
-          <h4>{dates}</h4>
-          <p><strong>{title}</strong><br />{summary}</p>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="block-label">{C.profile}</h2>
+      <div class="block-body profile">
+        <p class="lede">{C.bio}</p>
+        <dl class="facts">
+          {C.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="block-label">{C.research}</h2>
+      <div class="block-body research-cards">
+        {C.interests.map(([topic, summary]) => (
+          <div><h3 lang="en">{topic}</h3><p>{summary}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="block-label">{C.background}</h2>
+      <div class="block-body rows">
+        {C.rows.map(([label, value]) => <div class="row"><h3>{label}</h3><p>{value}</p></div>)}
+        <div class="row" id="cv">
+          <h3>{C.cv}</h3>
+          <a class="btn solid" href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(C.subject)}`}>{C.mail}</a>
         </div>
-      ))}
+      </div>
     </div>
-  </div></section>
-  <section class="block"><div class="wrap">
-    <div class="block-label">{C.skills}</div>
-    <div class="rows">
-      {C.rows.map(([k, v]) => <div class="row"><h4>{k}</h4><p>{v}</p></div>)}
-    </div>
-  </div></section>
-  <section class="block" id="cv"><div class="wrap">
-    <div class="block-label">{C.cvL}</div>
-    <div style="display:grid;gap:16px;max-width:36em">
-      <p style="margin:0">{C.cv}</p>
-      <div class="actions"><a class="btn solid" href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(C.subject)}`}>{C.mail}</a></div>
-    </div>
-  </div></section>
+  </section>
 </Base>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="552" viewBox="0 0 560 552" role="img" aria-labelledby="title desc">
+  <title id="title">Bounded concurrency and screen lease</title>
+  <desc id="desc">A schematic timeline compares three black-box workers racing for the same Mac screen with a guarded lane that holds a single screen lease. The server also uses a shared five-worker quota and a two-gigabyte free-space guard.</desc>
+  <style>
+    svg { font-family: Archivo, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    text { fill: #161817; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .muted { fill: #555A56; }
+    .red { fill: #9A423B; }
+    .on-green { fill: #F6F4EF; }
+    .playhead { animation: play 7s linear infinite; }
+    .conflict { animation: conflict 7s ease-in-out infinite; }
+    @keyframes play { 0% { transform: translateX(0); } 100% { transform: translateX(388px); } }
+    @keyframes conflict { 0%, 29%, 64%, 100% { opacity: .25; } 42%, 53% { opacity: .75; } }
+    @media (prefers-reduced-motion: reduce) { .playhead { display: none; } .conflict { animation: none; opacity: .5; } }
+  </style>
+  <rect width="560" height="552" fill="#F6F4EF"/>
+  <text class="mono muted" x="24" y="35" font-size="17">CONCURRENCY / CAPACITY</text>
+  <text x="24" y="72" font-size="30" font-weight="700">One Mac screen, one lease</text>
+  <path d="M24 90H536" stroke="#161817" stroke-width="2"/>
+
+  <g class="mono" font-size="17">
+    <text class="red" x="24" y="129">Historical failure</text>
+    <text class="muted" x="24" y="173">Worker A</text>
+    <text class="muted" x="24" y="215">Worker B</text>
+    <text class="muted" x="24" y="257">Worker C</text>
+    <text class="red" x="296" y="129">3 competing starts</text>
+  </g>
+  <path d="M144 166H532M144 208H532M144 250H532M144 378H532" stroke="#C9C4B8"/>
+  <path d="M144 148V270M241 148V270M338 148V270M435 148V270M532 148V270M144 356V400M241 356V400M338 356V400M435 356V400M532 356V400" stroke="#C9C4B8"/>
+  <rect class="conflict" x="294" y="148" width="96" height="122" fill="#E3BDB4"/>
+  <g fill="#9A423B">
+    <rect x="156" y="158" width="234" height="16"/>
+    <rect x="228" y="200" width="198" height="16"/>
+    <rect x="294" y="242" width="211" height="16"/>
+  </g>
+  <path d="M24 294H536" stroke="#C9C4B8"/>
+  <text class="mono" x="24" y="331" font-size="17">Exclusive screen lease</text>
+  <text class="mono muted" x="24" y="385" font-size="17">Mac</text>
+  <g fill="#1B4D3E">
+    <rect x="156" y="359" width="170" height="38"/>
+    <rect x="350" y="359" width="158" height="38"/>
+  </g>
+  <text class="mono on-green" x="168" y="384" font-size="16">Worker A</text>
+  <text class="mono on-green" x="362" y="384" font-size="16">Worker B</text>
+  <g class="playhead" fill="none" stroke="#161817" stroke-width="2">
+    <path d="M144 141V270M144 348V407"/>
+  </g>
+
+  <rect x="24" y="450" width="512" height="78" fill="#EDEAE1" stroke="#C9C4B8"/>
+  <text class="mono muted" x="42" y="477" font-size="16">SERVER PREFLIGHT</text>
+  <text x="42" y="506" font-size="19" font-weight="700">Quota file · max 5</text>
+  <path d="M268 466V512" stroke="#C9C4B8"/>
+  <text x="290" y="506" font-size="19" font-weight="700">Disk guard · 2 GB</text>
+</svg>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import { T, href, getNotes, type Lang } from '../i18n';
+import { T, href, getNotes, tagName, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -10,24 +10,24 @@ const items = await getNotes(lang);
 const usedTags = [...new Set(items.flatMap((i) => i.entry.data.tags))];
 const hasVideo = items.some((i) => i.entry.data.kind === 'video');
 const C = {
-  zh: { h: '观点和思考', p: '文章和视频都在这里，按时间倒序。', rss: '可以用 RSS 订阅。', filter: '按标签筛' },
-  en: { h: 'Opinions and thinking', p: 'Essays and videos, newest first.', rss: 'Subscribe by RSS.', filter: 'Filter by tag' },
+  zh: { h: '研究备忘与系统随笔', p: '关于评测可靠性、Agent 协作失效模式与工程权衡的一线记录。', rss: 'RSS 订阅', filter: '按标签筛选' },
+  en: { h: 'Research Memos & Notes', p: 'Field notes on judge calibration, multi-agent coordination failures, and systems design.', rss: 'RSS feed', filter: 'Filter by tag' },
 }[lang];
 ---
 <Base lang={lang} title={t.notes} description={C.p} nav="notes">
   <section class="pagehead"><div class="wrap">
-    <div class="eyebrow">{t.notes}</div>
     <h1>{C.h}</h1>
-    <p>{C.p} <a href={href(lang, '/rss.xml').replace(/\/$/, '')}>{C.rss}</a></p>
+    <p class="lede">{C.p}</p>
+    <a class="back" href={href(lang, '/rss.xml').replace(/\/$/, '')}>{C.rss}</a>
   </div></section>
   <section class="block"><div class="wrap">
-    <div class="block-label">{t.all}</div>
-    <div>
+    <h2 class="block-label">{t.moreNotes}</h2>
+    <div class="block-body">
       {(usedTags.length > 1 || hasVideo) && (
         <div class="filters" role="group" aria-label={C.filter}>
           <button type="button" data-filter="" aria-pressed="true">{t.all}</button>
-          {usedTags.map((g) => <button type="button" data-filter={g} aria-pressed="false">{t.tagNames[g]}</button>)}
-          {hasVideo && <button type="button" data-filter="video" aria-pressed="false">{t.videosOnly}</button>}
+          {usedTags.map((g) => <button type="button" data-filter={g} aria-pressed="false">{tagName(lang, g)}</button>)}
+          {hasVideo && <button type="button" data-filter="video" data-kind-filter aria-pressed="false">{t.videosOnly}</button>}
         </div>
       )}
       <PostList lang={lang} items={items} />
@@ -39,7 +39,7 @@ const C = {
         var f = b.dataset.filter;
         document.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         document.querySelectorAll('.posts .post').forEach(function (li) {
-          var ok = !f || (f === 'video' ? li.dataset.kind === 'video' : (' ' + li.dataset.tags + ' ').indexOf(' ' + f + ' ') >= 0);
+          var ok = !f || (b.hasAttribute('data-kind-filter') ? li.dataset.kind === f : JSON.parse(li.dataset.tags).includes(f));
           li.hidden = !ok;
         });
       });

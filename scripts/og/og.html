@@ -1,10 +1,71 @@
-<!doctype html><meta charset="utf-8">
-<style>
-body{margin:0;width:1200px;height:630px;background:#f4ecdc;color:#22201c;font-family:"Helvetica Neue",Helvetica,"PingFang SC","Noto Sans CJK SC",sans-serif;display:grid;grid-template-columns:1fr auto;align-items:end;padding:72px 80px;box-sizing:border-box;border-bottom:12px solid #2f5245}
-.e{font-size:22px;letter-spacing:.08em;color:#69645b;text-transform:uppercase;font-weight:500}
-h1{margin:20px 0 0;font-size:132px;line-height:1;letter-spacing:-.02em}
-p{margin:24px 0 0;font-size:34px;color:#2f5245;font-weight:500}
-img{width:300px;mix-blend-mode:multiply}
-</style>
-<div><div class="e">Monash University · Master of AI</div><h1>Proino</h1><p>Semester 1 Research Stream</p></div>
-<img src="../../src/assets/img/character/natsume-stand.png">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @font-face {
+      font-family: Archivo;
+      src: url("../../src/assets/fonts/archivo-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: "IBM Plex Mono";
+      src: url("../../src/assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+    }
+    * { box-sizing: border-box; }
+    body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      grid-template-rows: 1fr auto;
+      column-gap: 40px;
+      width: 1200px;
+      height: 630px;
+      margin: 0;
+      padding: 56px 64px;
+      background: #f6f4ef;
+      color: #161817;
+      font-family: Archivo, Helvetica, sans-serif;
+    }
+    h1 {
+      align-self: center;
+      margin: 0;
+      font-size: 76px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.99;
+    }
+    h1 span {
+      display: block;
+      margin-bottom: 26px;
+      color: #1b4d3e;
+      font: 22px/1.15 "IBM Plex Mono", monospace;
+      letter-spacing: 0.1em;
+    }
+    .mark {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 28px;
+      padding: 24px;
+      background: #1b4d3e;
+      color: #f6f4ef;
+      font-size: 124px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 0.9;
+    }
+    p {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding-top: 20px;
+      border-top: 2px solid #161817;
+      font: 23px/1.3 "IBM Plex Mono", monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1><span>PROINO —</span> Multi-Agent Systems &amp; LLM Evaluation</h1>
+  <div class="mark" aria-hidden="true">S1</div>
+  <p>Monash University Malaysia · Master of AI (S1 Research Stream)</p>
+</body>
+</html>

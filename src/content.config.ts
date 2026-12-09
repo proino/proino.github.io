@@ -12,13 +12,15 @@ const works = defineCollection({
       lede: z.string(), // 详情页标题下的一段
       order: z.number(),
       cover: image().optional(),
-      coverPaper: z.boolean().default(false), // 图是米白底的立绘，缩略图用纸色衬底
+      coverPaper: z.boolean().default(false),
       figs: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
       tags: z.array(z.string()).default([]),
       shots: z
         .array(
           z.object({
             src: image().optional(),
+            video: z.string().optional(),
+            poster: z.string().optional(),
             alt: z.string().default(''),
             caption: z.string(),
             wide: z.boolean().default(false),
@@ -34,7 +36,6 @@ const works = defineCollection({
       results: z.string().optional(), // 没有数字时的文字结果
       stack: z.string().optional(),
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
-      fanwork: z.boolean().default(false), // 用到四季ナツメ角色的作品：页底放版权说明
       draft: z.boolean().default(false), // 没写完的作品只在本机预览里出现
     }),
 });
@@ -46,7 +47,7 @@ const notes = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     summary: z.string(),
-    tags: z.array(z.enum(['ai', 'quant', 'tools', 'misc'])).default([]),
+    tags: z.array(z.string().min(1)).default([]),
     kind: z.enum(['essay', 'video']).default('essay'),
     // 视频帖：短视频放 public/video/ 用 src；长视频传视频站后用 embed（播放器地址）
     video: z

@@ -15,13 +15,14 @@ interface Props {
 }
 const { lang, title, description, nav = '', altHref, pathname: here = Astro.url.pathname, ogType = 'website' } = Astro.props;
 const t = T[lang];
-const fullTitle = title ? `${title} · ${siteConfig.name}` : siteConfig.name;
+const fullTitle = title ? `${title} · ${t.brand}` : `${t.brand} · ${t.tagline}`;
 const toOther = altHref ?? switchHref(lang, here);
 const zhHref = lang === 'zh' ? here : toOther;
 const enHref = lang === 'en' ? here : toOther;
 const canonical = new URL(here, Astro.site);
 const ogImage = new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + '/og.png', Astro.site);
-const gh = siteConfig.githubUser;
+const navItems = ['work', 'about', 'notes'] as const;
+const rssHref = href(lang, '/rss.xml').replace(/\/$/, '');
 ---
 <!doctype html>
 <html lang={t.htmlLang} data-theme="light">
@@ -33,9 +34,9 @@ const gh = siteConfig.githubUser;
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={T[lang].htmlLang} href={canonical} />
     {!altHref && <link rel="alternate" hreflang={T[other(lang)].htmlLang} href={new URL(toOther, Astro.site)} />}
-    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} · ${t.notes}`} href={href(lang, '/rss.xml').replace(/\/$/, '')} />
+    <link rel="alternate" type="application/rss+xml" title={`${t.brand} · ${t.notes}`} href={rssHref} />
     <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
-    <meta name="theme-color" content="#f4ecdc" />
+    <meta name="theme-color" content="#f6f4ef" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -46,7 +47,10 @@ const gh = siteConfig.githubUser;
     <script is:inline>
       // 默认浅色；用户切过就记住。先于页面绘制执行，避免闪一下。
       try {
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#111312';
+        }
       } catch (e) {}
     </script>
   </head>
@@ -54,20 +58,22 @@ const gh = siteConfig.githubUser;
     <a class="skip" href="#main">{t.skipToContent}</a>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href={href(lang, '/')}>{siteConfig.name}</a>
-        <nav class="links">
-          <a href={href(lang, '/work')} aria-current={nav === 'work' ? 'page' : undefined}>{t.work}</a>
-          <a href={href(lang, '/notes')} aria-current={nav === 'notes' ? 'page' : undefined}>{t.notes}</a>
-          <a href={href(lang, '/about')} aria-current={nav === 'about' ? 'page' : undefined}>{t.about}</a>
+        <a class="brand" href={href(lang, '/')}>
+          {t.brand}<span class="brand-mark" aria-hidden="true">S1 Research</span>
+        </a>
+        <nav class="links" aria-label={t.navLabel}>
+          {navItems.map((item) => (
+            <a href={href(lang, `/${item}`)} aria-current={nav === item ? 'page' : undefined}>{t.nav[item]}</a>
+          ))}
         </nav>
         <div class="switches">
-          <div class="seg" role="group" aria-label={t.langLabel}>
-            <a href={zhHref} lang="zh-CN" hreflang="zh-CN" aria-current={lang === 'zh' ? 'true' : undefined}>中</a>
+          <div class="seg" role="group" aria-label={t.langSwitch}>
+            <a href={zhHref} lang="zh-CN" hreflang="zh-CN" aria-current={lang === 'zh' ? 'true' : undefined}>中文</a>
             <a href={enHref} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
           </div>
           <div class="seg" role="group" aria-label={t.themeLabel}>
-            <button type="button" data-set-theme="light" aria-pressed="true">{t.light}</button>
-            <button type="button" data-set-theme="dark" aria-pressed="false">{t.dark}</button>
+            <button type="button" data-set-theme="light" aria-pressed="true">{t.themeLight}</button>
+            <button type="button" data-set-theme="dark" aria-pressed="false">{t.themeDark}</button>
           </div>
         </div>
       </div>
@@ -79,11 +85,14 @@ const gh = siteConfig.githubUser;
 
     <footer class="foot">
       <div class="wrap">
-        <span>{t.email} <a href={`mailto:${siteConfig.email}`}><code>{siteConfig.email}</code></a></span>
-        {gh && <span>GitHub <a href={`https://github.com/${gh}`}><code>{gh}</code></a></span>}
-        <a href={href(lang, '/rss.xml').replace(/\/$/, '')}>{t.rss}</a>
-        <span>{t.cv}</span>
-        <p class="credit">{t.fanworkShort}</p>
+        <div class="footer-identity">
+          <a class="brand" href={href(lang, '/')}>{t.brand}</a>
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+        </div>
+        <nav class="links" aria-label={t.footerNavLabel}>
+          {navItems.map((item) => <a href={href(lang, `/${item}`)}>{t.nav[item]}</a>)}
+          <a href={rssHref}>{t.rss}</a>
+        </nav>
       </div>
     </footer>
 
@@ -95,7 +104,7 @@ const gh = siteConfig.githubUser;
         function paint() {
           var cur = root.dataset.theme === 'dark' ? 'dark' : 'light';
           btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setTheme === cur ? 'true' : 'false'); });
-          if (meta) meta.setAttribute('content', cur === 'dark' ? '#151917' : '#f4ecdc');
+          if (meta) meta.setAttribute('content', cur === 'dark' ? '#111312' : '#f6f4ef');
         }
         btns.forEach(function (b) {
           b.addEventListener('click', function () {

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="624" viewBox="0 0 840 624" role="img" aria-labelledby="title desc">
+  <title id="title">Native motion engine and differential validation</title>
+  <desc id="desc">Native Rust and wgpu reduce frame time, CPU and memory. A JavaScript oracle validates 136,171 frames at a relative tolerance of 1e-4. A separate 1e-7 comparison exposed f32 precision loss. An interruption gate defers speech and plays up to two voice-only catch-ups.</desc>
+  <style>
+    svg { font-family: Archivo, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    text { fill: #161817; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .muted { fill: #555A56; }
+    .green { fill: #1B4D3E; }
+    .on-green { fill: #F6F4EF; }
+    .measure { transform-box: fill-box; transform-origin: left; animation: compare 9s ease-in-out infinite; }
+    .scan { animation: scan 9s ease-in-out infinite; }
+    .defer { animation: defer 9s ease-in-out infinite; }
+    @keyframes compare { 0%, 100% { transform: scaleX(1); } 8% { transform: scaleX(.15); } 27% { transform: scaleX(1); } }
+    @keyframes scan {
+      0%, 29% { transform: translateX(0); opacity: 0; }
+      32% { opacity: .8; }
+      58% { transform: translateX(754px); opacity: .8; }
+      63%, 100% { transform: translateX(754px); opacity: 0; }
+    }
+    @keyframes defer { 0%, 63%, 100% { opacity: .6; } 72%, 92% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .measure, .defer { animation: none; opacity: 1; } .scan { display: none; } }
+  </style>
+  <rect width="840" height="624" fill="#F6F4EF"/>
+  <text class="mono muted" x="24" y="37" font-size="17">NATSUME / MOTION RUNTIME</text>
+  <text x="24" y="75" font-size="32" font-weight="700">Native renderer, verified frame by frame</text>
+  <path d="M24 95H816" stroke="#161817" stroke-width="2"/>
+
+  <rect x="24" y="112" width="384" height="205" fill="#EDEAE1" stroke="#C9C4B8"/>
+  <rect x="432" y="112" width="384" height="205" fill="#EDEAE1" stroke="#C9C4B8"/>
+  <path d="M24 112H408M432 112H816" stroke="#1B4D3E" stroke-width="2"/>
+  <g font-weight="700" font-size="25">
+    <text x="44" y="151">JS + WKWebView</text>
+    <text x="452" y="151">Rust + wgpu / WASM</text>
+  </g>
+  <g class="mono" font-size="18">
+    <text x="44" y="192">~2.5 ms</text>
+    <text class="muted" x="194" y="192">Frame compute</text>
+    <text class="green" x="452" y="192">0.12 ms</text>
+    <text x="44" y="235">~22% CPU</text>
+    <text class="muted" x="194" y="235">30 fps idle</text>
+    <text class="green" x="452" y="235">5.6% CPU</text>
+    <text x="44" y="278">~0.78 GB</text>
+    <text class="muted" x="194" y="278">Idle RAM</text>
+    <text class="green" x="452" y="278">124 MB</text>
+  </g>
+  <path d="M44 205H385M44 248H385M44 291H385" stroke="#555A56" stroke-width="4"/>
+  <path d="M452 205H793M452 248H793M452 291H793" stroke="#C9C4B8" stroke-width="2"/>
+  <g class="green">
+    <rect class="measure" x="452" y="203" width="16" height="4"/>
+    <rect class="measure" x="452" y="246" width="87" height="4"/>
+    <rect class="measure" x="452" y="289" width="54" height="4"/>
+  </g>
+  <text class="mono" x="24" y="350" font-size="17">Pack RAM 199.5 → 34.5 MB</text>
+  <text class="mono" x="432" y="350" font-size="17">GPU ring buffer 96 → 63 MB</text>
+
+  <rect x="24" y="372" width="792" height="116" fill="#EDEAE1" stroke="#C9C4B8"/>
+  <text class="mono muted" x="44" y="405" font-size="16">JS DIFFERENTIAL ORACLE</text>
+  <text x="44" y="444" font-size="26" font-weight="700">136,171 frames · 0 diffs at 1e−4</text>
+  <text class="mono muted" x="44" y="471" font-size="16">Separate 1e−7 comparison retained f64</text>
+  <path d="M44 382H796" stroke="#C9C4B8"/>
+  <rect class="scan" x="44" y="380" width="2" height="5" fill="#1B4D3E"/>
+
+  <text class="mono muted" x="24" y="524" font-size="16">INTERRUPTION GATE</text>
+  <rect x="24" y="540" width="318" height="58" fill="#EDEAE1" stroke="#C9C4B8"/>
+  <rect x="367" y="540" width="102" height="58" fill="#EDEAE1" stroke="#C9C4B8"/>
+  <rect class="defer" x="494" y="540" width="322" height="58" fill="#1B4D3E"/>
+  <g font-size="20" font-weight="700">
+    <text x="42" y="576">Call / Fullscreen / Game / Lock</text>
+    <text x="385" y="576">Defer</text>
+    <text class="on-green" x="512" y="576">Up to 2 voice-only catch-ups</text>
+  </g>
+  <path d="M348 568h13m-5-5 5 5-5 5M475 568h13m-5-5 5 5-5 5" fill="none" stroke="#1B4D3E" stroke-width="2"/>
+</svg>
