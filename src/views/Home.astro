@@ -13,21 +13,21 @@ const works = await getWorks(lang);
 const notes = (await getNotes(lang)).slice(0, 3);
 const C = {
   zh: {
-    eyebrow: 'AI 工程师 · 量化背景',
-    role: '把大模型做成每天真在用的东西',
-    lede: '软件工程本科毕业，做了三年多量化交易，现在在读人工智能硕士。我习惯一个人从设计做到代码，再用数字把东西磨到每天都想用：打开要几毫秒，一天打扰你几次。',
+    eyebrow: 'Monash University · 人工智能硕士',
+    role: '搭建并评估大模型系统',
+    lede: '我在找 Semester 1 Research Stream 的导师和课题，关注多智能体系统和 LLM-as-a-Judge 评测。我做过大模型工具的交互设计、模型接入和延迟测试，也根据使用记录模拟桌面助手何时会打扰用户。我有一篇 EI 会议论文和三年多量化研究经验，包括策略回测和绩效归因。',
     see: '看作品',
     cv: '邮件索取简历',
-    desc: 'Proino：AI 工程师，量化背景。作品、想法和联系方式。',
+    desc: 'Proino 在 Monash University 攻读人工智能硕士，正在找 Semester 1 Research Stream 的导师和课题，关注多智能体系统和 LLM-as-a-Judge 评测。',
     alt: '夏目的立绘：长发、女仆装的 Q 版角色',
   },
   en: {
-    eyebrow: 'AI Engineer · Quant background',
-    role: 'I build LLM products people actually use every day',
-    lede: 'Software engineering graduate, three-plus years as a quant trader, now doing a Master of AI. I take things from design to code on my own, then use numbers to refine them until I want to use them every day: how many milliseconds to open, how many times a day they interrupt you.',
+    eyebrow: 'Monash University · Master of AI',
+    role: 'Building and evaluating LLM systems',
+    lede: 'I’m looking for a Semester 1 Research Stream supervisor and project in multi-agent systems or LLM-as-a-judge evaluation. I’ve designed and built LLM tools, measured latency, and used logs to simulate interruptions. I have an EI-indexed conference paper and over three years of quant research experience in backtesting and performance attribution.',
     see: 'See the work',
     cv: 'Request my CV',
-    desc: 'Proino: AI engineer with a quant background. Work, notes and contact.',
+    desc: 'Proino is a Master of AI student at Monash University seeking a Semester 1 Research Stream project in multi-agent systems or LLM-as-a-judge evaluation.',
     alt: 'Natsume, a chibi character with long hair in a maid outfit',
   },
 }[lang];

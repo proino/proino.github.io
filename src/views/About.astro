@@ -9,18 +9,42 @@ const { lang } = Astro.props;
 const t = T[lang];
 const C = {
   zh: {
-    p: '软件工程本科毕业后做了三年多量化交易，在两家机构做国债期货和黄金期货策略。现在在读人工智能硕士，课余做自己每天在用的 AI 工具。',
+    p: '我在 Monash University 攻读人工智能硕士，正在找 Semester 1 Research Stream 的导师和课题。本科读软件工程（工学学士，2017.09–2021.06），有一篇 EI 会议论文，做过三年多量化研究，包括策略回测和实盘绩效归因。我从交互设计到模型接入搭建了一个大模型桌面助手，测量启动器的打开耗时，并用一天的使用记录模拟助手会在什么时候打断用户。',
     glance: '概况',
     facts: [
-      ['在读', '人工智能硕士'],
+      ['在读', 'Monash University 人工智能硕士（Master of AI）'],
       ['经历', '两家量化机构，三年多'],
-      ['在找', 'AI 工程师，中国或东南亚'],
+      ['在找', 'Semester 1 Research Stream 导师与研究课题'],
+    ],
+    research: '研究兴趣',
+    interests: [
+      ['多智能体系统', '研究智能体如何交互、协调和作出策略决策，以及这些行为如何影响系统可靠性。'],
+      ['LLM-as-a-Judge 与 AI 评测', '通过受控实验检验大模型裁判的可靠性，分析其失效模式。'],
+    ],
+    experience: '经历',
+    roles: [
+      {
+        dates: '2024.12–2025.07',
+        title: '量化交易员 · 量化投资机构（中美多资产）',
+        summary: '构建并管理覆盖股指、美国长期国债和黄金期货的组合。结合宏观指标和跨市场相关性做回测与情景分析，为资产配置提供依据。与数据和研究团队合作搭建低延迟数据管道，实时监控久期、贝塔和汇率敞口。',
+      },
+      {
+        dates: '2022.04–2024.11',
+        title: '量化交易员 · 量化研究与投资机构（国内期货与固收）',
+        summary: '研究、回测并上线中国国债期货（T、TL）和黄金期货（AU）的日频和周频 CTA 策略，跟踪滑点、成交率和绩效归因。搭建量化研究流程，用大模型辅助编程和文档工作。与固收研究员改进城投债 G 利差模型，制作区域信用利差看板。',
+      },
+      {
+        dates: '2019–2020',
+        title: '技术部负责人 · 校级网络平台',
+        summary: '带领 6 人团队监控服务器、维护数据库和更新安全补丁，学期内核心服务可用率达 99%。引入工单流程，根据用户反馈改进平台，并组织后端工具和网络安全培训。',
+      },
     ],
     skills: '技能',
     rows: [
-      ['常用', 'Python · pandas · numba · Lua · JavaScript / TypeScript · SQL · 大模型 API（DeepSeek 等）'],
-      ['用过', 'Java Spring Boot · Scala Spark · Vue 3 · Swift · MySQL · MongoDB · Redis'],
-      ['其他', 'CFA 一级 · 一篇 EI 会议论文 · 数学建模省一等奖'],
+      ['常用', 'Python（vn.py · pandas · numba）· Lua · JavaScript / TypeScript · SQL · 大模型 API（DeepSeek 等）'],
+      ['量化与数据', '因子检验 · 策略回测 · 实盘监控与风控 · Wind · iFind · Bloomberg API'],
+      ['用过', 'Java Spring Boot · Scala Spark · Vue 3 · Swift · MySQL · MongoDB · Redis · LaTeX · 事件驱动架构 · RESTful API 设计 · 函数式编程'],
+      ['其他', 'CFA 一级 · 雅思 6.5 · 一篇 EI 会议论文 · 一项软件著作权 · 全国大学生数学建模竞赛省一等奖'],
     ],
     cvL: '简历',
     cv: '简历里有真名和完整经历，不在网上公开。发邮件给我，我会直接回你 PDF。',
@@ -28,18 +52,42 @@ const C = {
     subject: '想要一份简历',
   },
   en: {
-    p: 'After a software engineering degree I spent three-plus years as a quant trader at two firms, trading government bond and gold futures. Now doing a Master of AI, and building AI tools I use every day.',
+    p: 'I’m pursuing a Master of AI at Monash University and looking for a Semester 1 Research Stream supervisor and project. My background includes a B.Eng. in Software Engineering (2017.09–2021.06), an EI-indexed conference paper, and over three years of quantitative research, including strategy backtesting and live performance attribution. I built an LLM desktop assistant from interface design to model integration, measured launcher latency, and used a full day of usage logs to simulate when the assistant would interrupt.',
     glance: 'AT A GLANCE',
     facts: [
-      ['Studying', 'Master of AI'],
+      ['Studying', 'Master of AI, Monash University'],
       ['Experience', '3+ years at two quant firms'],
-      ['Looking for', 'AI engineer roles, China or Southeast Asia'],
+      ['Looking for', 'Semester 1 Research Stream supervisor & project'],
+    ],
+    research: 'Research interests',
+    interests: [
+      ['Multi-Agent Systems', 'How agents interact, coordinate, and make strategic decisions, and how those behaviors affect system reliability.'],
+      ['LLM-as-a-Judge & AI Evaluation', 'Controlled experiments to assess the reliability of LLM judges and identify their failure modes.'],
+    ],
+    experience: 'EXPERIENCE',
+    roles: [
+      {
+        dates: '2024.12–2025.07',
+        title: 'Quantitative Trader · Quant Investment Firm (China / U.S. Markets)',
+        summary: 'Built and managed a portfolio spanning equity indices, long-duration U.S. Treasuries, and gold futures. Used macro indicators and cross-market correlations to backtest allocations and model regime shifts. Worked with data and research teams on low-latency data pipelines and monitored duration, beta, and currency exposure in real time.',
+      },
+      {
+        dates: '2022.04–2024.11',
+        title: 'Quantitative Trader · Quant Research & Trading Firm (China Futures & Fixed Income)',
+        summary: 'Researched, backtested, and deployed daily and weekly CTA strategies for Chinese government bond futures (T, TL) and gold futures (AU), tracking slippage, fill rates, and performance attribution. Built quant research pipelines and used LLMs to assist with coding and documentation. Worked with fixed-income researchers to improve LGFV bond G-spread models and built a dashboard for regional credit spreads.',
+      },
+      {
+        dates: '2019–2020',
+        title: 'Head of Technical Department · Campus Online Platform',
+        summary: 'Led a six-person team monitoring servers, maintaining databases, and applying security patches, with 99% uptime for core services during academic terms. Introduced issue tracking, improved the platform using feedback, and ran workshops on backend tools and cybersecurity.',
+      },
     ],
     skills: 'SKILLS',
     rows: [
-      ['DAILY', 'Python · pandas · numba · Lua · JavaScript / TypeScript · SQL · LLM APIs (DeepSeek and others)'],
-      ['USED', 'Java Spring Boot · Scala Spark · Vue 3 · Swift · MySQL · MongoDB · Redis'],
-      ['OTHER', 'CFA Level I · one EI conference paper · provincial first prize in mathematical modelling'],
+      ['DAILY', 'Python (vn.py · pandas · numba) · Lua · JavaScript / TypeScript · SQL · LLM APIs (DeepSeek and others)'],
+      ['QUANT & DATA', 'Factor testing · strategy backtesting · live monitoring and risk controls · Wind · iFind · Bloomberg API'],
+      ['USED', 'Java Spring Boot · Scala Spark · Vue 3 · Swift · MySQL · MongoDB · Redis · LaTeX · event-driven architecture · RESTful API design · functional programming'],
+      ['OTHER', 'CFA Level I · IELTS Academic 6.5 · one EI-indexed conference paper · one software copyright registration · provincial first prize in the China Undergraduate Mathematical Contest in Modeling'],
     ],
     cvL: 'CV',
     cv: "My CV has my full name and history, so it isn't public. Email me and I'll send the PDF.",
@@ -59,6 +107,25 @@ const C = {
     <dl class="facts">
       {C.facts.map(([k, v]) => <div><dt>{k}</dt><dd><Todo text={v} /></dd></div>)}
     </dl>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <div class="block-label">{C.research}</div>
+    <div class="rows">
+      {C.interests.map(([topic, summary]) => (
+        <div class="row"><h4>{topic}</h4><p>{summary}</p></div>
+      ))}
+    </div>
+  </div></section>
+  <section class="block"><div class="wrap">
+    <div class="block-label">{C.experience}</div>
+    <div class="rows">
+      {C.roles.map(({ dates, title, summary }) => (
+        <div class="row">
+          <h4>{dates}</h4>
+          <p><strong>{title}</strong><br />{summary}</p>
+        </div>
+      ))}
+    </div>
   </div></section>
   <section class="block"><div class="wrap">
     <div class="block-label">{C.skills}</div>

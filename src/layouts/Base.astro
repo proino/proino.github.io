@@ -10,12 +10,12 @@ interface Props {
   nav?: 'work' | 'notes' | 'about' | '';
   /** 另一种语言没有这页时（比如只写了中文的文章），切换语言跳到这里 */
   altHref?: string;
+  pathname?: string;
   ogType?: 'website' | 'article';
 }
-const { lang, title, description, nav = '', altHref, ogType = 'website' } = Astro.props;
+const { lang, title, description, nav = '', altHref, pathname: here = Astro.url.pathname, ogType = 'website' } = Astro.props;
 const t = T[lang];
 const fullTitle = title ? `${title} · ${siteConfig.name}` : siteConfig.name;
-const here = Astro.url.pathname;
 const toOther = altHref ?? switchHref(lang, here);
 const zhHref = lang === 'zh' ? here : toOther;
 const enHref = lang === 'en' ? here : toOther;
